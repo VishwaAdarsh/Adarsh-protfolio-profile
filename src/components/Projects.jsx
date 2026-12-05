@@ -128,10 +128,14 @@ export default function Projects() {
                   Tech Stack
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
+                  {project.tags.map((tag, tagIdx) => (
                     <span
                       key={tag}
-                      className="px-2.5 sm:px-3 py-1 text-xs bg-slate-100 dark:bg-white/5 border border-slate-200/90 dark:border-white/10 rounded-full text-slate-700 dark:text-gray-300 font-medium transition-all duration-300"
+                      className={`px-2.5 sm:px-3 py-1 text-xs rounded-full font-medium transition-all duration-300 ${
+                        tagIdx === project.tags.length - 1
+                          ? "bg-orange-100 text-orange-800 border border-orange-200 dark:bg-pink-500/10 dark:text-pink-400 dark:border-pink-500/30"
+                          : "bg-slate-100 dark:bg-white/5 border border-slate-200/90 dark:border-white/10 text-slate-700 dark:text-gray-300"
+                      }`}
                     >
                       {tag}
                     </span>

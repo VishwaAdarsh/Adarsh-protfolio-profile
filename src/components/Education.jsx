@@ -101,7 +101,11 @@ export default function Education() {
                   {item.highlights.map((tech, i) => (
                     <span
                       key={i}
-                      className="text-xs px-2.5 sm:px-3 py-1 rounded-full bg-purple-50 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/20 text-purple-700 dark:text-purple-300 font-medium"
+                      className={`text-xs px-2.5 sm:px-3 py-1 rounded-full font-medium ${
+                        i === 2
+                          ? "bg-orange-100 text-orange-800 border border-orange-200 dark:bg-pink-500/10 dark:text-pink-400 dark:border-pink-500/30"
+                          : "bg-purple-50 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/20 text-purple-700 dark:text-purple-300"
+                      }`}
                     >
                       {tech}
                     </span>

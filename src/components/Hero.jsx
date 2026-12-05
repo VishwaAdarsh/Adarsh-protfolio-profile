@@ -36,7 +36,7 @@ export default function Hero() {
         }}
       >
         {/* Subtle Radial Grid Pattern */}
-        <div className="absolute inset-0 bg-[radial-gradient(#94a3b8_1px,transparent_1px)] dark:bg-[radial-gradient(#8b5cf6_1px,transparent_1px)] [background-size:36px_36px] opacity-30 dark:opacity-15"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(#94A89B_1px,transparent_1px)] dark:bg-[radial-gradient(#2DEB6A_1px,transparent_1px)] [background-size:36px_36px] opacity-30 dark:opacity-15"></div>
 
         {/* Ambient Glowing Gradient Orbs */}
         <div className="absolute top-0 left-1/4 w-72 md:w-[500px] h-72 md:h-[500px] bg-purple-400/15 dark:bg-purple-600/15 rounded-full blur-3xl md:blur-[120px] animate-blob"></div>
@@ -47,37 +47,37 @@ export default function Hero() {
         <svg className="absolute inset-0 w-full h-full opacity-15 dark:opacity-25" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="hero-circuit-1" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#9333ea" stopOpacity="0.8" />
-              <stop offset="100%" stopColor="#2563eb" stopOpacity="0.2" />
+              <stop offset="0%" stopColor="#16A34A" stopOpacity="0.8" />
+              <stop offset="100%" stopColor="#C6F75A" stopOpacity="0.2" />
             </linearGradient>
             <linearGradient id="hero-circuit-2" x1="100%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#2563eb" stopOpacity="0.8" />
-              <stop offset="100%" stopColor="#9333ea" stopOpacity="0.2" />
+              <stop offset="0%" stopColor="#2DEB6A" stopOpacity="0.8" />
+              <stop offset="100%" stopColor="#16A34A" stopOpacity="0.2" />
             </linearGradient>
           </defs>
 
           {/* Left Circuit Tracks */}
           <path d="M 40 120 L 160 120 L 230 190 L 230 380" fill="none" stroke="url(#hero-circuit-1)" strokeWidth="1.5" strokeDasharray="6 4" className="animate-circuit-pulse" />
-          <circle cx="160" cy="120" r="3" fill="#a855f7" />
-          <circle cx="230" cy="190" r="4" fill="#3b82f6" className="animate-node-glow" />
+          <circle cx="160" cy="120" r="3" fill="#2DEB6A" />
+          <circle cx="230" cy="190" r="4" fill="#C6F75A" className="animate-node-glow" />
 
           {/* Right Circuit Tracks */}
           <path d="M 880 90 L 760 190 L 760 340 L 660 440" fill="none" stroke="url(#hero-circuit-2)" strokeWidth="1.5" strokeDasharray="8 4" className="animate-circuit-pulse" />
-          <circle cx="760" cy="190" r="3" fill="#3b82f6" />
-          <circle cx="660" cy="440" r="4" fill="#a855f7" className="animate-node-glow" />
+          <circle cx="760" cy="190" r="3" fill="#C6F75A" />
+          <circle cx="660" cy="440" r="4" fill="#2DEB6A" className="animate-node-glow" />
 
           {/* Neural Network Nodes */}
           <g className="opacity-70">
-            <line x1="120" y1="220" x2="250" y2="300" stroke="rgba(147, 51, 234, 0.25)" strokeWidth="1" />
-            <line x1="250" y1="300" x2="180" y2="420" stroke="rgba(37, 99, 235, 0.25)" strokeWidth="1" />
-            <line x1="180" y1="420" x2="90" y2="340" stroke="rgba(147, 51, 234, 0.2)" strokeWidth="1" />
-            <line x1="720" y1="280" x2="840" y2="380" stroke="rgba(37, 99, 235, 0.25)" strokeWidth="1" />
+            <line x1="120" y1="220" x2="250" y2="300" stroke="rgba(45, 235, 106, 0.25)" strokeWidth="1" />
+            <line x1="250" y1="300" x2="180" y2="420" stroke="rgba(198, 247, 90, 0.25)" strokeWidth="1" />
+            <line x1="180" y1="420" x2="90" y2="340" stroke="rgba(45, 235, 106, 0.2)" strokeWidth="1" />
+            <line x1="720" y1="280" x2="840" y2="380" stroke="rgba(198, 247, 90, 0.25)" strokeWidth="1" />
             
-            <circle cx="120" cy="220" r="3" fill="#c084fc" />
-            <circle cx="250" cy="300" r="4" fill="#60a5fa" className="animate-node-glow" />
-            <circle cx="180" cy="420" r="3" fill="#a855f7" />
-            <circle cx="720" cy="280" r="3.5" fill="#3b82f6" className="animate-node-glow" />
-            <circle cx="840" cy="380" r="3" fill="#c084fc" />
+            <circle cx="120" cy="220" r="3" fill="#6CF59A" />
+            <circle cx="250" cy="300" r="4" fill="#C6F75A" className="animate-node-glow" />
+            <circle cx="180" cy="420" r="3" fill="#2DEB6A" />
+            <circle cx="720" cy="280" r="3.5" fill="#C6F75A" className="animate-node-glow" />
+            <circle cx="840" cy="380" r="3" fill="#6CF59A" />
           </g>
         </svg>
 
@@ -102,8 +102,8 @@ export default function Hero() {
           AI & Machine Learning
         </div>
 
-        <div className="absolute top-[52%] right-[5%] hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-purple-500/25 text-slate-700 dark:text-purple-200 shadow-sm backdrop-blur-md animate-float-slow pointer-events-none text-xs font-medium">
-          <span className="w-2 h-2 rounded-full bg-purple-500"></span>
+        <div className="absolute top-[52%] right-[5%] hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 dark:bg-slate-900/80 border border-orange-200 dark:border-pink-500/35 text-orange-800 dark:text-pink-400 shadow-sm backdrop-blur-md animate-float-slow pointer-events-none text-xs font-medium">
+          <span className="w-2 h-2 rounded-full bg-pink-500"></span>
           React & Modern Web
         </div>
       </div>
