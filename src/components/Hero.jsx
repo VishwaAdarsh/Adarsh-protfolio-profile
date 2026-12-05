@@ -332,7 +332,7 @@ export default function Hero({ ready = true }) {
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
               <button
                 onClick={() => scrollToSection("projects")}
-                className="px-6 sm:px-8 py-3 bg-[#2DEB6A] hover:bg-[#5CF58D] text-[#04120A] rounded-lg font-semibold transition-all duration-150 active:scale-[0.97] flex items-center justify-center gap-2 group min-h-[48px] shadow-[0_0_24px_rgba(45,235,106,0.3)]"
+                className="btn-primary glow-button flex items-center justify-center gap-2 group min-h-[48px]"
               >
                 View My Work
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -340,7 +340,7 @@ export default function Hero({ ready = true }) {
               <a
                 href={`${import.meta.env.BASE_URL}documents/Adarsh_Resume.pdf`}
                 download="Adarsh_Vishwakarma_Resume.pdf"
-                className="px-6 sm:px-8 py-3 bg-[#161E19] hover:bg-[#1C261F] text-[#F2F7F4] border border-[#2A3A30] hover:border-[#2DEB6A] rounded-lg font-semibold transition-all duration-150 active:scale-[0.97] flex items-center justify-center gap-2 min-h-[48px]"
+                className="btn-secondary flex items-center justify-center gap-2 min-h-[48px]"
               >
                 Download Resume
               </a>
@@ -351,7 +351,7 @@ export default function Hero({ ready = true }) {
                 href="https://github.com/VishwaAdarsh"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 rounded-xl bg-[#0B100D] border border-[#1C261F] text-[#9AABA1] hover:text-[#2DEB6A] hover:border-[#2DEB6A] transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+                className="glass-1 p-3 rounded-xl text-[#9AABA1] hover:text-white hover:!border-white/50 hover:!shadow-[0_0_20px_rgba(255,255,255,0.28)] transition-all min-w-[44px] min-h-[44px] flex items-center justify-center"
                 aria-label="GitHub Profile"
               >
                 <Github className="w-5 h-5" />
@@ -360,14 +360,14 @@ export default function Hero({ ready = true }) {
                 href="https://www.linkedin.com/in/vishwakarma-adarsh-b08566387"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 rounded-xl bg-[#0B100D] border border-[#1C261F] text-[#9AABA1] hover:text-[#2DEB6A] hover:border-[#2DEB6A] transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+                className="glass-1 p-3 rounded-xl text-[#9AABA1] hover:text-[#3B82F6] hover:!border-[#3B82F6]/60 hover:!shadow-[0_0_20px_rgba(59,130,246,0.35)] transition-all min-w-[44px] min-h-[44px] flex items-center justify-center"
                 aria-label="LinkedIn Profile"
               >
                 <Linkedin className="w-5 h-5" />
               </a>
               <a
                 href="mailto:vishwakarma1917adarsh@gmail.com"
-                className="p-3 rounded-xl bg-[#0B100D] border border-[#1C261F] text-[#9AABA1] hover:text-[#2DEB6A] hover:border-[#2DEB6A] transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+                className="glass-1 p-3 rounded-xl text-[#9AABA1] hover:text-[#2DEB6A] hover:!border-[#2DEB6A]/60 hover:!shadow-[0_0_20px_rgba(45,235,106,0.35)] transition-all min-w-[44px] min-h-[44px] flex items-center justify-center"
                 aria-label="Send Email"
               >
                 <Mail className="w-5 h-5" />

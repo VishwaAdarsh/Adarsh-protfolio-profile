@@ -49,7 +49,7 @@ export default function Navbar() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         aria-label="Primary navigation"
-        className={`pointer-events-auto mx-auto max-w-[920px] glass-1 rounded-full transition-all duration-300 px-4 sm:px-6 flex items-center justify-between ${
+        className={`pointer-events-auto mx-auto max-w-[920px] glass-2 !rounded-full transition-all duration-300 px-4 sm:px-6 flex items-center justify-between ${
           isScrolled ? "h-14 shadow-lg" : "h-16"
         }`}
       >
