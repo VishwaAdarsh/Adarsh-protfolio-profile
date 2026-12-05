@@ -1,3 +1,4 @@
+import { useState, useCallback } from "react";
 import { LazyMotion, domAnimation, MotionConfig } from "motion/react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
@@ -17,6 +18,9 @@ import DevPreloader from "@/components/DevPreloader";
 import { ScrollProgressBar } from "@/components/motion/MotionPrimitives";
 
 function App() {
+  const [heroReady, setHeroReady] = useState(false);
+  const handleLoaderComplete = useCallback(() => setHeroReady(true), []);
+
   return (
     <MotionConfig reducedMotion="user">
       <LazyMotion features={domAnimation}>
@@ -28,13 +32,13 @@ function App() {
             Skip to content
           </a>
 
-          <DevPreloader />
+          <DevPreloader onComplete={handleLoaderComplete} />
           <ScrollProgressBar />
           <CursorGlow />
           <Navbar />
 
           <main id="main-content" className="flex flex-col">
-            <Hero />
+            <Hero ready={heroReady} />
             <About />
             <Education />
             <Documents />

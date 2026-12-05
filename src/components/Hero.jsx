@@ -7,7 +7,7 @@ const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
 const FIRST_NAME = "Adarsh".split("");
 const LAST_NAME = "Vishwakarma".split("");
 
-export default function Hero() {
+export default function Hero({ ready = true }) {
   const heroRef = useRef(null);
   useHeroScroll(heroRef);
 
@@ -165,10 +165,10 @@ export default function Hero() {
           <div className="absolute top-[56%] right-[14%] text-[11px] font-semibold text-[#FFA05C] bg-[#111713]/80 border border-[#FF8A3D]/35 px-2.5 py-0.5 rounded-full animate-float-diagonal hidden sm:block">
             React • Modern Web
           </div>
-          <div className="absolute top-[14%] left-[26%] text-[10px] font-mono text-[#9AABA1] border border-[#1C261F] bg-[#111713]/75 px-2 py-0.5 rounded-full animate-fade-slow hidden lg:block">
+          <div className="absolute top-[22%] left-[24%] text-[10px] font-mono text-[#9AABA1] border border-[#1C261F] bg-[#111713]/75 px-2 py-0.5 rounded-full animate-fade-slow hidden lg:block">
             Neural Network
           </div>
-          <div className="absolute top-[15%] right-[26%] text-[10px] font-mono text-[#9AABA1] border border-[#1C261F] bg-[#111713]/75 px-2 py-0.5 rounded-full animate-fade-slow hidden lg:block">
+          <div className="absolute top-[22%] right-[24%] text-[10px] font-mono text-[#9AABA1] border border-[#1C261F] bg-[#111713]/75 px-2 py-0.5 rounded-full animate-fade-slow hidden lg:block">
             LLM • GenAI
           </div>
 
@@ -190,7 +190,7 @@ export default function Hero() {
         {/* 2. MIDDLE LAYER: Transparent Cutout Portrait (larger & parallax-synced) */}
         <M.div
           initial={{ opacity: 0, scale: 0.96, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
+          animate={ready ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.96, y: 20 }}
           transition={{ duration: 0.85, ease: EASE_OUT_EXPO }}
           style={{ x: photoX, y: photoY }}
           className="absolute inset-0 z-10 flex items-end justify-center pointer-events-none"
@@ -249,8 +249,8 @@ export default function Hero() {
         <div className="hero-name-block absolute inset-x-0 bottom-[5.5svh] sm:bottom-[6.5vh] z-30 px-4 text-center">
           <M.div
             initial={{ opacity: 0, y: 14, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.55, delay: 0.15, ease: EASE_OUT_EXPO }}
+            animate={ready ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 14, scale: 0.95 }}
+            transition={{ duration: 0.55, delay: 0.12, ease: EASE_OUT_EXPO }}
             className="mb-3"
           >
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111713]/80 backdrop-blur-md border border-[#2DEB6A]/30 text-[#6CF59A] text-xs font-semibold tracking-wider uppercase shadow-[0_0_20px_rgba(45,235,106,0.12)]">
@@ -261,17 +261,17 @@ export default function Hero() {
 
           <h1
             aria-label="Adarsh Vishwakarma"
-            className="text-[clamp(2.6rem,9vw,6.4rem)] font-extrabold leading-[0.98] tracking-tight text-[#F2F7F4]"
+            className="text-[clamp(2.4rem,8.5vw,6.4rem)] font-extrabold leading-[1.08] tracking-tight text-[#F2F7F4] overflow-visible"
           >
             <span aria-hidden="true" className="inline-block">
               {FIRST_NAME.map((char, idx) => (
                 <M.span
                   key={`f-${idx}`}
                   initial={{ opacity: 0, y: 34 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 34 }}
                   transition={{
                     duration: 0.65,
-                    delay: 0.24 + idx * 0.035,
+                    delay: 0.18 + idx * 0.035,
                     ease: EASE_OUT_EXPO,
                   }}
                   className="inline-block"
@@ -280,18 +280,18 @@ export default function Hero() {
                 </M.span>
               ))}
             </span>{" "}
-            <span aria-hidden="true" className="inline-block sm:inline italic">
+            <span aria-hidden="true" className="inline-block sm:inline italic pr-[0.12em]">
               {LAST_NAME.map((char, idx) => (
                 <M.span
                   key={`l-${idx}`}
                   initial={{ opacity: 0, y: 34 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 34 }}
                   transition={{
                     duration: 0.65,
-                    delay: 0.45 + idx * 0.032,
+                    delay: 0.38 + idx * 0.032,
                     ease: EASE_OUT_EXPO,
                   }}
-                  className="inline-block bg-gradient-to-r from-[#2DEB6A] to-[#C6F75A] bg-clip-text text-transparent"
+                  className="inline-block px-[0.04em] -mx-[0.04em] bg-gradient-to-r from-[#2DEB6A] to-[#C6F75A] bg-clip-text text-transparent"
                 >
                   {char}
                 </M.span>
@@ -301,8 +301,8 @@ export default function Hero() {
 
           <M.p
             initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.88, ease: EASE_OUT_EXPO }}
+            animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+            transition={{ duration: 0.6, delay: 0.78, ease: EASE_OUT_EXPO }}
             className="mt-3.5 text-xs sm:text-sm md:text-base font-mono uppercase tracking-[0.14em] text-[#B8C9BD] flex items-center justify-center gap-2 flex-wrap"
           >
             <span>B.Sc.IT Student</span>
@@ -315,8 +315,8 @@ export default function Hero() {
           {/* Scroll Cue */}
           <M.div
             initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 1.1, ease: EASE_OUT_EXPO }}
+            animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+            transition={{ duration: 0.5, delay: 1.0, ease: EASE_OUT_EXPO }}
             className="mt-5 flex flex-col items-center gap-2"
             aria-hidden="true"
           >
