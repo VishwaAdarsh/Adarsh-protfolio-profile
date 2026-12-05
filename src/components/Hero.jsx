@@ -21,46 +21,149 @@ export default function Hero() {
       className="hero-scroll-section relative"
     >
       <div className="hero-stage">
-        {/* 1. Full-Bleed / Centered Stage Portrait */}
-        <M.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-          className="absolute inset-0 z-0 flex items-center justify-center bg-[#050706]"
-        >
-          <div className="relative w-full sm:w-[min(620px,65vw)] lg:w-[min(580px,46vw)] h-full overflow-hidden">
-            <img
-              src="./images/adarsh.jpeg"
-              alt="Adarsh Vishwakarma"
-              width="540"
-              height="1043"
-              fetchPriority="high"
-              decoding="async"
-              className="hero-photo w-full h-full object-cover object-[50%_12%] sm:object-[50%_14%]"
-            />
-            {/* Soft side-edge feathering so portrait blends into the #050706 stage on desktop */}
-            <div
-              aria-hidden="true"
-              className="hidden sm:block absolute inset-0 pointer-events-none"
-              style={{
-                background:
-                  "linear-gradient(to right, #050706 0%, transparent 18%, transparent 82%, #050706 100%)",
-              }}
-            />
-          </div>
-        </M.div>
-
-        {/* 2. Cinematic Shade Gradient */}
+        {/* 1. BACK LAYER: Animated Code, Tech & AI Backdrop (behind cutout portrait) */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-10 pointer-events-none"
+          className="absolute inset-0 z-0 pointer-events-none overflow-hidden"
+          style={{ opacity: "clamp(0.2, calc(1 - var(--p, 0) * 0.75), 1)" }}
+        >
+          {/* Dot Grid */}
+          <div className="absolute inset-0 bg-[radial-gradient(#2DEB6A_1px,transparent_1px)] [background-size:34px_34px] opacity-[0.14]"></div>
+
+          {/* Ambient Glowing Orbs */}
+          <div className="absolute top-10 left-1/4 w-72 md:w-[460px] h-72 md:h-[460px] bg-[#2DEB6A]/[0.12] rounded-full blur-3xl md:blur-[120px] animate-blob"></div>
+          <div className="absolute top-1/3 right-1/6 w-72 md:w-[420px] h-72 md:h-[420px] bg-[#C6F75A]/[0.08] rounded-full blur-3xl md:blur-[120px] animate-blob"></div>
+          <div className="hidden md:block absolute bottom-16 left-12 w-64 h-64 bg-[#FF8A3D]/[0.07] rounded-full blur-[100px]"></div>
+
+          {/* Animated SVG Circuit & Neural Mesh */}
+          <svg className="absolute inset-0 w-full h-full opacity-30" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="hero-circuit-green" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#2DEB6A" stopOpacity="0.85" />
+                <stop offset="100%" stopColor="#C6F75A" stopOpacity="0.15" />
+              </linearGradient>
+              <linearGradient id="hero-circuit-lime" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#C6F75A" stopOpacity="0.85" />
+                <stop offset="100%" stopColor="#2DEB6A" stopOpacity="0.15" />
+              </linearGradient>
+            </defs>
+
+            {/* Left Circuit Tracks */}
+            <path d="M 40 140 L 180 140 L 260 220 L 260 430" fill="none" stroke="url(#hero-circuit-green)" strokeWidth="1.5" strokeDasharray="6 4" className="animate-circuit-pulse" />
+            <circle cx="180" cy="140" r="3" fill="#2DEB6A" />
+            <circle cx="260" cy="220" r="4" fill="#C6F75A" className="animate-node-glow" />
+
+            {/* Right Circuit Tracks */}
+            <path d="M 1180 120 L 1020 220 L 1020 380 L 900 480" fill="none" stroke="url(#hero-circuit-lime)" strokeWidth="1.5" strokeDasharray="8 4" className="animate-circuit-pulse" />
+            <circle cx="1020" cy="220" r="3" fill="#C6F75A" />
+            <circle cx="900" cy="480" r="4" fill="#2DEB6A" className="animate-node-glow" />
+
+            {/* Neural Nodes */}
+            <g className="opacity-70">
+              <line x1="120" y1="260" x2="290" y2="340" stroke="rgba(45, 235, 106, 0.25)" strokeWidth="1" />
+              <line x1="290" y1="340" x2="200" y2="480" stroke="rgba(198, 247, 90, 0.25)" strokeWidth="1" />
+              <line x1="880" y1="280" x2="1040" y2="380" stroke="rgba(45, 235, 106, 0.25)" strokeWidth="1" />
+              <circle cx="120" cy="260" r="3" fill="#6CF59A" />
+              <circle cx="290" cy="340" r="4" fill="#C6F75A" className="animate-node-glow" />
+              <circle cx="880" cy="280" r="3.5" fill="#2DEB6A" className="animate-node-glow" />
+            </g>
+          </svg>
+
+          {/* Floating Code Snippets */}
+          <div className="absolute top-[18%] left-[5%] sm:left-[8%] text-[10px] sm:text-xs font-mono text-[#6CF59A]/85 border border-[#2DEB6A]/25 px-2.5 py-1 rounded-md bg-[#111713]/80 backdrop-blur-sm animate-float-slow">
+            <code>model.fit(X_train, y_train)</code>
+          </div>
+          <div className="absolute top-[38%] left-[3%] sm:left-[6%] text-[11px] font-mono text-[#C6F75A]/80 border border-[#C6F75A]/25 px-2.5 py-1 rounded-md bg-[#111713]/80 backdrop-blur-sm animate-float-reverse hidden sm:block">
+            <code>import pandas as pd</code>
+          </div>
+          <div className="absolute bottom-[32%] left-[6%] text-[11px] font-mono text-[#6CF59A]/75 border border-[#2DEB6A]/20 px-2.5 py-1 rounded-md bg-[#111713]/75 backdrop-blur-sm animate-float-diagonal hidden md:block">
+            <code>def predict(data):</code>
+          </div>
+
+          <div className="absolute top-[20%] right-[5%] sm:right-[8%] text-[10px] sm:text-xs font-mono text-[#6CF59A]/85 border border-[#2DEB6A]/25 px-2.5 py-1 rounded-md bg-[#111713]/80 backdrop-blur-sm animate-float-diagonal">
+            <code>await loadModel();</code>
+          </div>
+          <div className="absolute top-[42%] right-[3%] sm:right-[6%] text-[11px] font-mono text-[#FFA05C]/90 border border-[#FF8A3D]/30 px-2.5 py-1 rounded-md bg-[#111713]/80 backdrop-blur-sm animate-float-slow hidden sm:block">
+            <code>const ai = true;</code>
+          </div>
+          <div className="absolute bottom-[30%] right-[7%] text-[11px] font-mono text-[#C6F75A]/80 border border-[#C6F75A]/25 px-2.5 py-1 rounded-md bg-[#111713]/75 backdrop-blur-sm animate-float-reverse hidden md:block">
+            <code>SELECT * FROM data;</code>
+          </div>
+
+          {/* Floating Tech & AI Badges */}
+          <div className="absolute top-[28%] left-[18%] text-xs font-bold tracking-wider text-[#2DEB6A] bg-[#111713]/85 border border-[#2DEB6A]/35 px-2.5 py-1 rounded-lg animate-pulse">
+            AI
+          </div>
+          <div className="absolute top-[29%] right-[19%] text-xs font-bold tracking-wider text-[#C6F75A] bg-[#111713]/85 border border-[#C6F75A]/35 px-2.5 py-1 rounded-lg animate-float-slow">
+            ML
+          </div>
+          <div className="absolute top-[54%] left-[14%] text-[11px] font-semibold text-[#6CF59A] bg-[#111713]/80 border border-[#2DEB6A]/25 px-2.5 py-0.5 rounded-full animate-float-reverse hidden sm:block">
+            Python • FastAPI
+          </div>
+          <div className="absolute top-[56%] right-[14%] text-[11px] font-semibold text-[#FFA05C] bg-[#111713]/80 border border-[#FF8A3D]/35 px-2.5 py-0.5 rounded-full animate-float-diagonal hidden sm:block">
+            React • Modern Web
+          </div>
+          <div className="absolute top-[14%] left-[26%] text-[10px] font-mono text-[#9AABA1] border border-[#1C261F] bg-[#111713]/75 px-2 py-0.5 rounded-full animate-fade-slow hidden lg:block">
+            Neural Network
+          </div>
+          <div className="absolute top-[15%] right-[26%] text-[10px] font-mono text-[#9AABA1] border border-[#1C261F] bg-[#111713]/75 px-2 py-0.5 rounded-full animate-fade-slow hidden lg:block">
+            LLM • GenAI
+          </div>
+
+          {/* Minimal Data Science Accents */}
+          <div className="absolute bottom-[42%] left-[4%] text-[11px] font-mono text-[#2DEB6A]/45 animate-float-slow hidden sm:block">
+            f(x)
+          </div>
+          <div className="absolute bottom-[44%] right-[4%] text-[11px] font-mono text-[#C6F75A]/45 animate-float-reverse hidden sm:block">
+            &#123; data &#125;
+          </div>
+          <div className="absolute top-[48%] left-[24%] text-[10px] font-mono text-[#2DEB6A]/35 tracking-widest animate-pulse hidden lg:block">
+            010101
+          </div>
+          <div className="absolute top-[48%] right-[24%] text-[10px] font-mono text-[#C6F75A]/35 tracking-widest animate-pulse hidden lg:block">
+            [0, 1]
+          </div>
+        </div>
+
+        {/* 2. MIDDLE LAYER: Transparent Cutout Portrait in front of Tech/AI Backdrop */}
+        <M.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, ease: EASE_OUT_EXPO }}
+          className="absolute inset-0 z-10 flex items-end justify-center pointer-events-none"
+        >
+          {/* Subtle Green Rim Light behind silhouette */}
+          <div
+            aria-hidden="true"
+            className="absolute bottom-[10vh] w-[320px] sm:w-[460px] h-[420px] sm:h-[560px] rounded-full blur-3xl opacity-75"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(45,235,106,0.22) 0%, rgba(198,247,90,0.08) 45%, transparent 72%)",
+            }}
+          />
+
+          <img
+            src="./images/adarsh-hero.png"
+            alt="Adarsh Vishwakarma"
+            width="576"
+            height="1024"
+            fetchPriority="high"
+            decoding="async"
+            className="hero-photo relative h-[78svh] sm:h-[86svh] w-auto max-w-[92vw] object-contain object-bottom drop-shadow-[0_12px_40px_rgba(0,0,0,0.85)]"
+          />
+        </M.div>
+
+        {/* 3. Bottom Shade Gradient (keeps Name & Designation crisp over jacket) */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 z-20 pointer-events-none"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(5,7,6,0.42) 0%, rgba(5,7,6,0.12) 38%, rgba(5,7,6,0.92) 86%)",
+              "linear-gradient(to bottom, rgba(5,7,6,0.28) 0%, rgba(5,7,6,0) 35%, rgba(5,7,6,0.82) 76%, #050706 96%)",
           }}
         />
 
-        {/* 3. Subtle Top Meta Strip (below floating navbar, fades out on scroll) */}
+        {/* 4. Top Meta Strip (fades out on scroll) */}
         <M.div
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
@@ -79,15 +182,15 @@ export default function Hero() {
           </div>
         </M.div>
 
-        {/* 4. Name & Designation Block (rises in on load, drifts up on scroll) */}
-        <div className="hero-name-block absolute inset-x-0 bottom-[7svh] sm:bottom-[8vh] z-20 px-4 text-center">
+        {/* 5. Name & Designation Block */}
+        <div className="hero-name-block absolute inset-x-0 bottom-[6svh] sm:bottom-[7vh] z-30 px-4 text-center">
           <M.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2, ease: EASE_OUT_EXPO }}
-            className="mb-4"
+            className="mb-3"
           >
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111713]/75 backdrop-blur-md border border-[#2DEB6A]/30 text-[#6CF59A] text-xs font-semibold tracking-wider uppercase">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111713]/80 backdrop-blur-md border border-[#2DEB6A]/30 text-[#6CF59A] text-xs font-semibold tracking-wider uppercase">
               <Sparkles size={13} className="text-[#2DEB6A]" />
               Available for Opportunities
             </span>
@@ -109,7 +212,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.65, ease: EASE_OUT_EXPO }}
-            className="mt-4 text-xs sm:text-sm md:text-base font-mono uppercase tracking-[0.14em] text-[#B8C9BD] flex items-center justify-center gap-2 flex-wrap"
+            className="mt-3.5 text-xs sm:text-sm md:text-base font-mono uppercase tracking-[0.14em] text-[#B8C9BD] flex items-center justify-center gap-2 flex-wrap"
           >
             <span>B.Sc.IT Student</span>
             <span className="text-[#2DEB6A]">•</span>
@@ -123,17 +226,17 @@ export default function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 1.0 }}
-            className="mt-6 flex flex-col items-center gap-2"
+            className="mt-5 flex flex-col items-center gap-2"
             aria-hidden="true"
           >
             <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#9AABA1]">
               Scroll
             </span>
-            <span className="w-px h-7 bg-gradient-to-b from-[#2DEB6A] to-transparent animate-pulse"></span>
+            <span className="w-px h-6 bg-gradient-to-b from-[#2DEB6A] to-transparent animate-pulse"></span>
           </M.div>
         </div>
 
-        {/* 5. Scroll-Revealed Glass-3 Intro Card (rises as photo blurs) */}
+        {/* 6. Scroll-Revealed Glass-3 Intro Card */}
         <div className="hero-next-card z-30">
           <div className="rounded-3xl p-6 sm:p-8 md:p-10 bg-[#111713]/85 backdrop-blur-2xl border border-[#2DEB6A]/25 shadow-[0_20px_60px_rgba(0,0,0,0.6),0_0_40px_rgba(45,235,106,0.12)] text-center space-y-6">
             <p className="text-base sm:text-lg md:text-xl text-[#F2F7F4] leading-relaxed max-w-2xl mx-auto">
