@@ -404,9 +404,84 @@
   .cursor-glow.active {
     opacity: 1;
   }
+
+  /* ===== FULL-BLEED STICKY HERO STAGE ===== */
+  .hero-scroll-section {
+    height: 220vh;
+    position: relative;
+  }
+
+  .hero-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+    background: #050706;
+  }
+
+  .hero-photo {
+    transform: scale(var(--s, 1));
+    transform-origin: 50% 30%;
+    filter: blur(calc(var(--p, 0) * 18px)) brightness(calc(1 - var(--p, 0) * 0.52));
+    will-change: transform, filter;
+  }
+
+  .hero-name-block {
+    transform: translateY(calc(var(--p, 0) * -18vh - var(--q, 0) * 30vh));
+    opacity: clamp(0, calc(1 - var(--q, 0) * 1.25), 1);
+    will-change: transform, opacity;
+  }
+
+  .hero-next-card {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: min(740px, 90vw);
+    opacity: var(--q, 0);
+    transform: translate(-50%, calc(var(--q, 0) * -62vh));
+    filter: blur(calc((1 - var(--q, 0)) * 20px));
+    will-change: transform, opacity, filter;
+  }
+
+  @media (max-width: 640px) {
+    .hero-scroll-section {
+      height: 200vh;
+    }
+
+    .hero-photo {
+      filter: blur(calc(var(--p, 0) * 10px)) brightness(calc(1 - var(--p, 0) * 0.52));
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-scroll-section {
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .hero-stage {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .hero-photo,
+  .hero-name-block {
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+
+  .hero-next-card {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    margin: 2rem auto;
+  }
   html {
     scroll-behavior: auto;
   }
