@@ -1,13 +1,39 @@
 import { useRef } from "react";
 import { ArrowRight, Github, Linkedin, Mail, Sparkles } from "lucide-react";
-import { m as M } from "motion/react";
+import { m as M, useMotionValue, useSpring, useTransform } from "motion/react";
 import { useHeroScroll } from "@/hooks/useHeroScroll";
 
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
+const FIRST_NAME = "Adarsh".split("");
+const LAST_NAME = "Vishwakarma".split("");
 
 export default function Hero() {
   const heroRef = useRef(null);
   useHeroScroll(heroRef);
+
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const smoothX = useSpring(pointerX, { stiffness: 120, damping: 24 });
+  const smoothY = useSpring(pointerY, { stiffness: 120, damping: 24 });
+
+  // Multi-layer depth parallax (desktop pointer only)
+  const bgX = useTransform(smoothX, [-0.5, 0.5], [14, -14]);
+  const bgY = useTransform(smoothY, [-0.5, 0.5], [10, -10]);
+  const photoX = useTransform(smoothX, [-0.5, 0.5], [-8, 8]);
+  const photoY = useTransform(smoothY, [-0.5, 0.5], [-5, 5]);
+
+  const handlePointerMove = (e) => {
+    if (typeof window === "undefined") return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    pointerX.set(e.clientX / window.innerWidth - 0.5);
+    pointerY.set(e.clientY / window.innerHeight - 0.5);
+  };
+
+  const handlePointerLeave = () => {
+    pointerX.set(0);
+    pointerY.set(0);
+  };
 
   const scrollToSection = (id) => {
     const element = document.getElementById(id);
@@ -18,14 +44,20 @@ export default function Hero() {
     <section
       id="hero"
       ref={heroRef}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
       className="hero-scroll-section relative"
     >
       <div className="hero-stage">
         {/* 1. BACK LAYER: Animated Code, Tech & AI Backdrop (behind cutout portrait) */}
-        <div
+        <M.div
           aria-hidden="true"
-          className="absolute inset-0 z-0 pointer-events-none overflow-hidden"
-          style={{ opacity: "clamp(0.2, calc(1 - var(--p, 0) * 0.75), 1)" }}
+          className="absolute -inset-6 z-0 pointer-events-none overflow-hidden"
+          style={{
+            x: bgX,
+            y: bgY,
+            opacity: "clamp(0.2, calc(1 - var(--p, 0) * 0.75), 1)",
+          }}
         >
           {/* Dot Grid */}
           <div className="absolute inset-0 bg-[radial-gradient(#2DEB6A_1px,transparent_1px)] [background-size:34px_34px] opacity-[0.14]"></div>
@@ -70,25 +102,55 @@ export default function Hero() {
           </svg>
 
           {/* Floating Code Snippets */}
-          <div className="absolute top-[18%] left-[5%] sm:left-[8%] text-[10px] sm:text-xs font-mono text-[#6CF59A]/85 border border-[#2DEB6A]/25 px-2.5 py-1 rounded-md bg-[#111713]/80 backdrop-blur-sm animate-float-slow">
+          <M.div
+            initial={{ opacity: 0, scale: 0.88 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.55, ease: EASE_OUT_EXPO }}
+            className="absolute top-[18%] left-[5%] sm:left-[8%] text-[10px] sm:text-xs font-mono text-[#6CF59A]/85 border border-[#2DEB6A]/25 px-2.5 py-1 rounded-md bg-[#111713]/80 backdrop-blur-sm animate-float-slow"
+          >
             <code>model.fit(X_train, y_train)</code>
-          </div>
-          <div className="absolute top-[38%] left-[3%] sm:left-[6%] text-[11px] font-mono text-[#C6F75A]/80 border border-[#C6F75A]/25 px-2.5 py-1 rounded-md bg-[#111713]/80 backdrop-blur-sm animate-float-reverse hidden sm:block">
+          </M.div>
+          <M.div
+            initial={{ opacity: 0, scale: 0.88 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.65, ease: EASE_OUT_EXPO }}
+            className="absolute top-[38%] left-[3%] sm:left-[6%] text-[11px] font-mono text-[#C6F75A]/80 border border-[#C6F75A]/25 px-2.5 py-1 rounded-md bg-[#111713]/80 backdrop-blur-sm animate-float-reverse hidden sm:block"
+          >
             <code>import pandas as pd</code>
-          </div>
-          <div className="absolute bottom-[32%] left-[6%] text-[11px] font-mono text-[#6CF59A]/75 border border-[#2DEB6A]/20 px-2.5 py-1 rounded-md bg-[#111713]/75 backdrop-blur-sm animate-float-diagonal hidden md:block">
+          </M.div>
+          <M.div
+            initial={{ opacity: 0, scale: 0.88 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.75, ease: EASE_OUT_EXPO }}
+            className="absolute bottom-[32%] left-[6%] text-[11px] font-mono text-[#6CF59A]/75 border border-[#2DEB6A]/20 px-2.5 py-1 rounded-md bg-[#111713]/75 backdrop-blur-sm animate-float-diagonal hidden md:block"
+          >
             <code>def predict(data):</code>
-          </div>
+          </M.div>
 
-          <div className="absolute top-[20%] right-[5%] sm:right-[8%] text-[10px] sm:text-xs font-mono text-[#6CF59A]/85 border border-[#2DEB6A]/25 px-2.5 py-1 rounded-md bg-[#111713]/80 backdrop-blur-sm animate-float-diagonal">
+          <M.div
+            initial={{ opacity: 0, scale: 0.88 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.6, ease: EASE_OUT_EXPO }}
+            className="absolute top-[20%] right-[5%] sm:right-[8%] text-[10px] sm:text-xs font-mono text-[#6CF59A]/85 border border-[#2DEB6A]/25 px-2.5 py-1 rounded-md bg-[#111713]/80 backdrop-blur-sm animate-float-diagonal"
+          >
             <code>await loadModel();</code>
-          </div>
-          <div className="absolute top-[42%] right-[3%] sm:right-[6%] text-[11px] font-mono text-[#FFA05C]/90 border border-[#FF8A3D]/30 px-2.5 py-1 rounded-md bg-[#111713]/80 backdrop-blur-sm animate-float-slow hidden sm:block">
+          </M.div>
+          <M.div
+            initial={{ opacity: 0, scale: 0.88 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.7, ease: EASE_OUT_EXPO }}
+            className="absolute top-[42%] right-[3%] sm:right-[6%] text-[11px] font-mono text-[#FFA05C]/90 border border-[#FF8A3D]/30 px-2.5 py-1 rounded-md bg-[#111713]/80 backdrop-blur-sm animate-float-slow hidden sm:block"
+          >
             <code>const ai = true;</code>
-          </div>
-          <div className="absolute bottom-[30%] right-[7%] text-[11px] font-mono text-[#C6F75A]/80 border border-[#C6F75A]/25 px-2.5 py-1 rounded-md bg-[#111713]/75 backdrop-blur-sm animate-float-reverse hidden md:block">
+          </M.div>
+          <M.div
+            initial={{ opacity: 0, scale: 0.88 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.8, ease: EASE_OUT_EXPO }}
+            className="absolute bottom-[30%] right-[7%] text-[11px] font-mono text-[#C6F75A]/80 border border-[#C6F75A]/25 px-2.5 py-1 rounded-md bg-[#111713]/75 backdrop-blur-sm animate-float-reverse hidden md:block"
+          >
             <code>SELECT * FROM data;</code>
-          </div>
+          </M.div>
 
           {/* Floating Tech & AI Badges */}
           <div className="absolute top-[28%] left-[18%] text-xs font-bold tracking-wider text-[#2DEB6A] bg-[#111713]/85 border border-[#2DEB6A]/35 px-2.5 py-1 rounded-lg animate-pulse">
@@ -123,22 +185,23 @@ export default function Hero() {
           <div className="absolute top-[48%] right-[24%] text-[10px] font-mono text-[#C6F75A]/35 tracking-widest animate-pulse hidden lg:block">
             [0, 1]
           </div>
-        </div>
+        </M.div>
 
-        {/* 2. MIDDLE LAYER: Transparent Cutout Portrait in front of Tech/AI Backdrop */}
+        {/* 2. MIDDLE LAYER: Transparent Cutout Portrait (larger & parallax-synced) */}
         <M.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, ease: EASE_OUT_EXPO }}
+          initial={{ opacity: 0, scale: 0.96, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.85, ease: EASE_OUT_EXPO }}
+          style={{ x: photoX, y: photoY }}
           className="absolute inset-0 z-10 flex items-end justify-center pointer-events-none"
         >
           {/* Subtle Green Rim Light behind silhouette */}
           <div
             aria-hidden="true"
-            className="absolute bottom-[10vh] w-[320px] sm:w-[460px] h-[420px] sm:h-[560px] rounded-full blur-3xl opacity-75"
+            className="absolute bottom-[8vh] w-[360px] sm:w-[500px] h-[460px] sm:h-[620px] rounded-full blur-3xl opacity-80"
             style={{
               background:
-                "radial-gradient(circle, rgba(45,235,106,0.22) 0%, rgba(198,247,90,0.08) 45%, transparent 72%)",
+                "radial-gradient(circle, rgba(45,235,106,0.24) 0%, rgba(198,247,90,0.09) 45%, transparent 72%)",
             }}
           />
 
@@ -149,7 +212,7 @@ export default function Hero() {
             height="1024"
             fetchPriority="high"
             decoding="async"
-            className="hero-photo relative h-[78svh] sm:h-[86svh] w-auto max-w-[92vw] object-contain object-bottom drop-shadow-[0_12px_40px_rgba(0,0,0,0.85)]"
+            className="hero-photo relative h-[84svh] sm:h-[91svh] lg:h-[94svh] w-auto max-w-[96vw] object-contain object-bottom drop-shadow-[0_14px_45px_rgba(0,0,0,0.88)]"
           />
         </M.div>
 
@@ -159,7 +222,7 @@ export default function Hero() {
           className="absolute inset-0 z-20 pointer-events-none"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(5,7,6,0.28) 0%, rgba(5,7,6,0) 35%, rgba(5,7,6,0.82) 76%, #050706 96%)",
+              "linear-gradient(to bottom, rgba(5,7,6,0.25) 0%, rgba(5,7,6,0) 34%, rgba(5,7,6,0.82) 76%, #050706 96%)",
           }}
         />
 
@@ -167,7 +230,7 @@ export default function Hero() {
         <M.div
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.85, ease: EASE_OUT_EXPO }}
+          transition={{ duration: 0.5, delay: 0.95, ease: EASE_OUT_EXPO }}
           className="hidden sm:block absolute top-24 left-6 right-6 max-w-[1200px] mx-auto z-20 pointer-events-none"
         >
           <div
@@ -182,36 +245,64 @@ export default function Hero() {
           </div>
         </M.div>
 
-        {/* 5. Name & Designation Block */}
-        <div className="hero-name-block absolute inset-x-0 bottom-[6svh] sm:bottom-[7vh] z-30 px-4 text-center">
+        {/* 5. Name & Designation Block with Staggered Letter Reveal */}
+        <div className="hero-name-block absolute inset-x-0 bottom-[5.5svh] sm:bottom-[6.5vh] z-30 px-4 text-center">
           <M.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2, ease: EASE_OUT_EXPO }}
+            initial={{ opacity: 0, y: 14, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.55, delay: 0.15, ease: EASE_OUT_EXPO }}
             className="mb-3"
           >
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111713]/80 backdrop-blur-md border border-[#2DEB6A]/30 text-[#6CF59A] text-xs font-semibold tracking-wider uppercase">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#111713]/80 backdrop-blur-md border border-[#2DEB6A]/30 text-[#6CF59A] text-xs font-semibold tracking-wider uppercase shadow-[0_0_20px_rgba(45,235,106,0.12)]">
               <Sparkles size={13} className="text-[#2DEB6A]" />
               Available for Opportunities
             </span>
           </M.div>
 
-          <M.h1
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.3, ease: EASE_OUT_EXPO }}
-            className="text-[clamp(2.5rem,9vw,6.25rem)] font-extrabold leading-[0.98] tracking-tight text-[#F2F7F4]"
+          <h1
+            aria-label="Adarsh Vishwakarma"
+            className="text-[clamp(2.6rem,9vw,6.4rem)] font-extrabold leading-[0.98] tracking-tight text-[#F2F7F4]"
           >
-            Adarsh{" "}
-            <span className="bg-gradient-to-r from-[#2DEB6A] to-[#C6F75A] bg-clip-text text-transparent italic block sm:inline">
-              Vishwakarma
+            <span aria-hidden="true" className="inline-block">
+              {FIRST_NAME.map((char, idx) => (
+                <M.span
+                  key={`f-${idx}`}
+                  initial={{ opacity: 0, y: 34 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.65,
+                    delay: 0.24 + idx * 0.035,
+                    ease: EASE_OUT_EXPO,
+                  }}
+                  className="inline-block"
+                >
+                  {char}
+                </M.span>
+              ))}
+            </span>{" "}
+            <span aria-hidden="true" className="inline-block sm:inline italic">
+              {LAST_NAME.map((char, idx) => (
+                <M.span
+                  key={`l-${idx}`}
+                  initial={{ opacity: 0, y: 34 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.65,
+                    delay: 0.45 + idx * 0.032,
+                    ease: EASE_OUT_EXPO,
+                  }}
+                  className="inline-block bg-gradient-to-r from-[#2DEB6A] to-[#C6F75A] bg-clip-text text-transparent"
+                >
+                  {char}
+                </M.span>
+              ))}
             </span>
-          </M.h1>
+          </h1>
 
           <M.p
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.65, ease: EASE_OUT_EXPO }}
+            transition={{ duration: 0.6, delay: 0.88, ease: EASE_OUT_EXPO }}
             className="mt-3.5 text-xs sm:text-sm md:text-base font-mono uppercase tracking-[0.14em] text-[#B8C9BD] flex items-center justify-center gap-2 flex-wrap"
           >
             <span>B.Sc.IT Student</span>
@@ -223,9 +314,9 @@ export default function Hero() {
 
           {/* Scroll Cue */}
           <M.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 1.0 }}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 1.1, ease: EASE_OUT_EXPO }}
             className="mt-5 flex flex-col items-center gap-2"
             aria-hidden="true"
           >
