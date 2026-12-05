@@ -40,37 +40,37 @@ export default function Contact() {
                   href="https://github.com/VishwaAdarsh"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="glass-2 p-3 sm:p-4 group min-w-[48px] min-h-[48px] flex items-center justify-center"
+                  className="glass-2 p-3 sm:p-4 group min-w-[48px] min-h-[48px] flex items-center justify-center hover:!border-[#08140C]/40 dark:hover:!border-white/50 hover:!shadow-[0_0_24px_rgba(255,255,255,0.35)]"
                   aria-label="GitHub Profile"
                 >
-                  <Github className="w-5 h-5 sm:w-6 sm:h-6 text-[#4A5D52] dark:text-[#9AABA1] group-hover:text-[#0E7A3A] dark:group-hover:text-[#2DEB6A] transition-colors" />
+                  <Github className="w-5 h-5 sm:w-6 sm:h-6 text-[#4A5D52] dark:text-[#9AABA1] group-hover:text-[#08140C] dark:group-hover:text-white group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.65)] transition-all" />
                 </a>
                 <a
                   href="https://www.instagram.com/vishwa.adarsh?igsh=dGJ3ZnM0bHA3Mjkw"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="glass-2 p-3 sm:p-4 group min-w-[48px] min-h-[48px] flex items-center justify-center"
+                  className="glass-2 p-3 sm:p-4 group min-w-[48px] min-h-[48px] flex items-center justify-center hover:!border-[#EF4444]/60 hover:!shadow-[0_0_24px_rgba(239,68,68,0.4)]"
                   aria-label="Instagram Profile"
                 >
-                  <Instagram className="w-5 h-5 sm:w-6 sm:h-6 text-[#4A5D52] dark:text-[#9AABA1] group-hover:text-[#0E7A3A] dark:group-hover:text-[#2DEB6A] transition-colors" />
+                  <Instagram className="w-5 h-5 sm:w-6 sm:h-6 text-[#4A5D52] dark:text-[#9AABA1] group-hover:text-[#EF4444] group-hover:drop-shadow-[0_0_8px_rgba(239,68,68,0.65)] transition-all" />
                 </a>
                 <a
                   href="https://www.linkedin.com/in/vishwakarma-adarsh-b08566387"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="glass-2 p-3 sm:p-4 group min-w-[48px] min-h-[48px] flex items-center justify-center"
+                  className="glass-2 p-3 sm:p-4 group min-w-[48px] min-h-[48px] flex items-center justify-center hover:!border-[#3B82F6]/60 hover:!shadow-[0_0_24px_rgba(59,130,246,0.4)]"
                   aria-label="LinkedIn Profile"
                 >
-                  <Linkedin className="w-5 h-5 sm:w-6 sm:h-6 text-[#4A5D52] dark:text-[#9AABA1] group-hover:text-[#0E7A3A] dark:group-hover:text-[#2DEB6A] transition-colors" />
+                  <Linkedin className="w-5 h-5 sm:w-6 sm:h-6 text-[#4A5D52] dark:text-[#9AABA1] group-hover:text-[#2563EB] dark:group-hover:text-[#3B82F6] group-hover:drop-shadow-[0_0_8px_rgba(59,130,246,0.65)] transition-all" />
                 </a>
                 <a
                   href="https://x.com/Vishwa_adars"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="glass-2 p-3 sm:p-4 group min-w-[48px] min-h-[48px] flex items-center justify-center"
+                  className="glass-2 p-3 sm:p-4 group min-w-[48px] min-h-[48px] flex items-center justify-center hover:!border-[#A855F7]/60 hover:!shadow-[0_0_24px_rgba(168,85,247,0.4)]"
                   aria-label="Twitter Profile"
                 >
-                  <Twitter className="w-5 h-5 sm:w-6 sm:h-6 text-[#4A5D52] dark:text-[#9AABA1] group-hover:text-[#0E7A3A] dark:group-hover:text-[#2DEB6A] transition-colors" />
+                  <Twitter className="w-5 h-5 sm:w-6 sm:h-6 text-[#4A5D52] dark:text-[#9AABA1] group-hover:text-[#9333EA] dark:group-hover:text-[#A855F7] group-hover:drop-shadow-[0_0_8px_rgba(168,85,247,0.65)] transition-all" />
                 </a>
               </div>
 
