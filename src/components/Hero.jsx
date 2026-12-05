@@ -21,22 +21,33 @@ export default function Hero() {
       className="hero-scroll-section relative"
     >
       <div className="hero-stage">
-        {/* 1. Full-Bleed Background Portrait */}
+        {/* 1. Full-Bleed / Centered Stage Portrait */}
         <M.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="absolute inset-0 z-0"
+          className="absolute inset-0 z-0 flex items-center justify-center bg-[#050706]"
         >
-          <img
-            src="./images/adarsh.jpeg"
-            alt="Adarsh Vishwakarma"
-            width="540"
-            height="1043"
-            fetchPriority="high"
-            decoding="async"
-            className="hero-photo w-full h-full object-cover object-[50%_12%] sm:object-[50%_18%]"
-          />
+          <div className="relative w-full sm:w-[min(620px,65vw)] lg:w-[min(580px,46vw)] h-full overflow-hidden">
+            <img
+              src="./images/adarsh.jpeg"
+              alt="Adarsh Vishwakarma"
+              width="540"
+              height="1043"
+              fetchPriority="high"
+              decoding="async"
+              className="hero-photo w-full h-full object-cover object-[50%_12%] sm:object-[50%_14%]"
+            />
+            {/* Soft side-edge feathering so portrait blends into the #050706 stage on desktop */}
+            <div
+              aria-hidden="true"
+              className="hidden sm:block absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  "linear-gradient(to right, #050706 0%, transparent 18%, transparent 82%, #050706 100%)",
+              }}
+            />
+          </div>
         </M.div>
 
         {/* 2. Cinematic Shade Gradient */}
