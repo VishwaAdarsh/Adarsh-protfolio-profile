@@ -5,7 +5,6 @@ import { useHeroScroll } from "@/hooks/useHeroScroll";
 
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
 const FIRST_NAME = "Adarsh".split("");
-const LAST_NAME = "Vishwakarma".split("");
 
 export default function Hero({ ready = true }) {
   const heroRef = useRef(null);
@@ -280,23 +279,19 @@ export default function Hero({ ready = true }) {
                 </M.span>
               ))}
             </span>{" "}
-            <span aria-hidden="true" className="inline-block sm:inline italic pr-[0.12em]">
-              {LAST_NAME.map((char, idx) => (
-                <M.span
-                  key={`l-${idx}`}
-                  initial={{ opacity: 0, y: 34 }}
-                  animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 34 }}
-                  transition={{
-                    duration: 0.65,
-                    delay: 0.38 + idx * 0.032,
-                    ease: EASE_OUT_EXPO,
-                  }}
-                  className="inline-block px-[0.04em] -mx-[0.04em] bg-gradient-to-r from-[#2DEB6A] to-[#C6F75A] bg-clip-text text-transparent"
-                >
-                  {char}
-                </M.span>
-              ))}
-            </span>
+            <M.span
+              aria-hidden="true"
+              initial={{ opacity: 0, y: 36 }}
+              animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }}
+              transition={{
+                duration: 0.75,
+                delay: 0.38,
+                ease: EASE_OUT_EXPO,
+              }}
+              className="inline-block italic px-2 py-1 -mx-1 bg-gradient-to-r from-[#2DEB6A] to-[#C6F75A] bg-clip-text text-transparent"
+            >
+              Vishwakarma
+            </M.span>
           </h1>
 
           <M.p
