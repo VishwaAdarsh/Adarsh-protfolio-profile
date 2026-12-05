@@ -304,45 +304,86 @@ export default function DevPreloader({ onComplete }) {
             </p>
           </div>
 
-          {/* Bottom Horizon Rolling Hills & Geometric Cabins (EspaceX style) */}
+          {/* Bottom AI, Tech & Developer Cyber Horizon */}
           <svg
             aria-hidden="true"
             viewBox="0 0 1440 220"
             preserveAspectRatio="none"
             className="absolute bottom-0 left-0 right-0 w-full h-[20vh] sm:h-[24vh] pointer-events-none z-10"
           >
-            {/* Back Hill */}
+            {/* Back Cyber Grid Terrain */}
             <path
-              d="M0,120 Q280,65 560,115 T1120,95 Q1300,75 1440,108 L1440,220 L0,220 Z"
+              d="M0,126 L220,126 L260,104 L520,104 L560,128 L880,128 L920,102 L1190,102 L1230,124 L1440,124 L1440,220 L0,220 Z"
               fill="#0A170E"
             />
-            {/* Front Hill */}
+            {/* Front Horizon */}
             <path
-              d="M0,155 Q340,110 720,145 T1440,130 L1440,220 L0,220 Z"
+              d="M0,158 L310,158 L345,142 L680,142 L720,160 L1040,160 L1080,140 L1440,140 L1440,220 L0,220 Z"
               fill="#050B07"
             />
 
-            {/* Left A-Frame Cabin */}
-            <g transform="translate(150, 96)">
-              <polygon points="18,0 0,34 36,34" fill="#0D1F14" stroke="#FF8A3D" strokeOpacity="0.55" strokeWidth="1.2" />
-              <polygon points="18,12 13,24 23,24" fill="#FF8A3D" fillOpacity="0.85" />
+            {/* Left: AI Neural Network Cluster */}
+            <g opacity="0.85">
+              <line x1="110" y1="138" x2="165" y2="96" stroke="#2DEB6A" strokeOpacity="0.45" strokeWidth="1.2" />
+              <line x1="165" y1="96" x2="225" y2="118" stroke="#C6F75A" strokeOpacity="0.4" strokeWidth="1.2" />
+              <line x1="165" y1="96" x2="195" y2="72" stroke="#2DEB6A" strokeOpacity="0.5" strokeWidth="1.2" />
+              <line x1="195" y1="72" x2="255" y2="88" stroke="#FF8A3D" strokeOpacity="0.45" strokeWidth="1.2" />
+              <circle cx="110" cy="138" r="3" fill="#2DEB6A" />
+              <circle cx="165" cy="96" r="3.5" fill="#C6F75A" />
+              <circle cx="195" cy="72" r="3.5" fill="#2DEB6A" />
+              <circle cx="225" cy="118" r="2.8" fill="#FF8A3D" />
+              <circle cx="255" cy="88" r="3" fill="#2DEB6A" />
             </g>
 
-            {/* Center-Left Cabin Cluster */}
-            <g transform="translate(360, 108)">
-              <polygon points="14,0 0,28 28,28" fill="#0D1F14" stroke="#2DEB6A" strokeOpacity="0.45" strokeWidth="1" />
-              <polygon points="14,10 10,20 18,20" fill="#FF8A3D" fillOpacity="0.8" />
-            </g>
-            <g transform="translate(402, 114)">
-              <polygon points="12,0 0,24 24,24" fill="#0A170E" stroke="#2DEB6A" strokeOpacity="0.35" strokeWidth="1" />
+            {/* Center-Left: Server Rack & Data Nodes */}
+            <g transform="translate(360, 92)">
+              <rect x="0" y="0" width="28" height="52" rx="3" fill="#0D1F14" stroke="#2DEB6A" strokeOpacity="0.45" strokeWidth="1.1" />
+              <line x1="5" y1="10" x2="23" y2="10" stroke="#2DEB6A" strokeOpacity="0.35" strokeWidth="1.2" />
+              <line x1="5" y1="18" x2="23" y2="18" stroke="#2DEB6A" strokeOpacity="0.35" strokeWidth="1.2" />
+              <line x1="5" y1="26" x2="23" y2="26" stroke="#2DEB6A" strokeOpacity="0.35" strokeWidth="1.2" />
+              <circle cx="20" cy="36" r="2" fill="#2DEB6A" />
+              <circle cx="13" cy="36" r="2" fill="#FF8A3D" />
+
+              <rect x="36" y="14" width="24" height="38" rx="3" fill="#0A170E" stroke="#C6F75A" strokeOpacity="0.35" strokeWidth="1" />
+              <circle cx="48" cy="24" r="2" fill="#C6F75A" />
+              <circle cx="48" cy="34" r="2" fill="#2DEB6A" />
             </g>
 
-            {/* Right Multi-Gabled Cabin */}
-            <g transform="translate(1160, 78)">
-              <polygon points="32,0 0,46 64,46" fill="#0D1F14" stroke="#FF8A3D" strokeOpacity="0.65" strokeWidth="1.4" />
-              <polygon points="62,14 42,46 82,46" fill="#09140D" stroke="#2DEB6A" strokeOpacity="0.4" strokeWidth="1.1" />
-              <polygon points="32,14 25,29 39,29" fill="#FF8A3D" fillOpacity="0.9" />
-              <rect x="27" y="34" width="10" height="12" fill="#2DEB6A" fillOpacity="0.65" />
+            {/* Circuit Trace Connectors across Horizon */}
+            <path
+              d="M440,142 L620,142 L645,128 L790,128"
+              fill="none"
+              stroke="#2DEB6A"
+              strokeOpacity="0.3"
+              strokeWidth="1.2"
+              strokeDasharray="6 5"
+            />
+            <circle cx="645" cy="128" r="2.5" fill="#C6F75A" />
+            <circle cx="790" cy="128" r="2.5" fill="#2DEB6A" />
+
+            {/* Code & Binary Tech Glyphs */}
+            <text x="695" y="114" fill="#2DEB6A" fillOpacity="0.45" fontSize="13" fontFamily="monospace" fontWeight="bold">
+              &lt;/&gt;
+            </text>
+            <text x="955" y="122" fill="#C6F75A" fillOpacity="0.4" fontSize="11" fontFamily="monospace">
+              &#123; AI &#125;
+            </text>
+
+            {/* Right: Quantum Microchip & Tech Core */}
+            <g transform="translate(1150, 74)">
+              <rect x="12" y="12" width="54" height="54" rx="8" fill="#0D1F14" stroke="#2DEB6A" strokeOpacity="0.6" strokeWidth="1.4" />
+              <rect x="24" y="24" width="30" height="30" rx="4" fill="#070A08" stroke="#C6F75A" strokeOpacity="0.7" strokeWidth="1.2" />
+              <circle cx="39" cy="39" r="5" fill="#2DEB6A" fillOpacity="0.85" />
+              {/* Chip Pins */}
+              <line x1="25" y1="2" x2="25" y2="12" stroke="#2DEB6A" strokeOpacity="0.6" strokeWidth="1.5" />
+              <line x1="39" y1="2" x2="39" y2="12" stroke="#FF8A3D" strokeOpacity="0.75" strokeWidth="1.5" />
+              <line x1="53" y1="2" x2="53" y2="12" stroke="#2DEB6A" strokeOpacity="0.6" strokeWidth="1.5" />
+              <line x1="2" y1="26" x2="12" y2="26" stroke="#2DEB6A" strokeOpacity="0.6" strokeWidth="1.5" />
+              <line x1="2" y1="39" x2="12" y2="39" stroke="#C6F75A" strokeOpacity="0.7" strokeWidth="1.5" />
+              <line x1="2" y1="52" x2="12" y2="52" stroke="#2DEB6A" strokeOpacity="0.6" strokeWidth="1.5" />
+              <line x1="66" y1="26" x2="76" y2="26" stroke="#2DEB6A" strokeOpacity="0.6" strokeWidth="1.5" />
+              <line x1="66" y1="39" x2="76" y2="39" stroke="#FF8A3D" strokeOpacity="0.75" strokeWidth="1.5" />
+              <line x1="66" y1="52" x2="76" y2="52" stroke="#2DEB6A" strokeOpacity="0.6" strokeWidth="1.5" />
             </g>
           </svg>
         </M.div>
