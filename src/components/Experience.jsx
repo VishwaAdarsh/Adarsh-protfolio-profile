@@ -1,56 +1,5 @@
 import { Award, ExternalLink, ShieldCheck, Trophy, Sparkles, IdCard } from "lucide-react";
 
-const experiences = [
-  {
-    title: "GenAI Powered Data Analytics Simulation",
-    issuer: "TATA • Forage",
-    date: "Nov 2026",
-    type: "Industry Simulation",
-    description: "Completed practical tasks in exploratory data analysis, AI risk profiling, business storytelling, and AI-driven collections strategy.",
-    link: `${import.meta.env.BASE_URL}documents/TATA_GenAI_Data_Analytics.pdf`
-  },
-  {
-    title: "Technology Job Simulation",
-    issuer: "Deloitte • Forage",
-    date: "Nov 2026",
-    type: "Industry Simulation",
-    description: "Completed practical software coding and development tasks modeled on real-world enterprise technology consulting workflows.",
-    link: `${import.meta.env.BASE_URL}documents/Deloitte_Technology_Job_Simulation.pdf`
-  },
-  {
-    title: "Prompt Master Participant",
-    issuer: "Google Student Ambassador",
-    date: "2025",
-    type: "Participation",
-    description: "Won competitive prompt engineering challenge demonstrating AI proficiency.",
-    link: `${import.meta.env.BASE_URL}documents/Google Certificate_Adarsh Vishwakarma.pdf`
-  },
-  {
-    title: "Generative AI Certification",
-    issuer: "Outskill",
-    date: "2025",
-    type: "Certification",
-    description: "Completed comprehensive course on generative AI concepts and applications.",
-    link: `${import.meta.env.BASE_URL}documents/Adarsh_Vishwakarma_Certificate.pdf`
-  },
-  {
-    title: "Databricks Fundamentals",
-    issuer: "Databricks",
-    date: "2025",
-    type: "Accreditation",
-    description: "Earned accreditation in Databricks data engineering fundamentals.",
-    link: `${import.meta.env.BASE_URL}documents/DATA_BRICKS CERTIFICATE.pdf`
-  },
-  {
-    title: "AI Tool Workshop",
-    issuer: "be10X",
-    date: "Aug 2026",
-    type: "Completion",
-    description: "Completed AI tools and ChatGPT workshop for AI-assisted presentations, data analysis, and rapid debugging.",
-    link: `${import.meta.env.BASE_URL}documents/be10X_AI_Tools_Certificate.pdf`
-  }
-];
-
 export default function Experience() {
   return (
     <section id="experience" className="section relative overflow-hidden">
@@ -65,12 +14,12 @@ export default function Experience() {
           </h2>
           <div className="w-16 h-1 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full"></div>
           <p className="text-slate-600 dark:text-gray-400 mt-3 sm:mt-4 max-w-2xl text-base sm:text-lg">
-            Campus leadership, industry simulations, and milestones validating practical skills and community impact.
+            Campus leadership and community impact roles.
           </p>
         </div>
 
         {/* Featured Campus Ambassador Card: Techfest, IIT Bombay */}
-        <div className="mb-10 sm:mb-12 glass-premium p-5 sm:p-7 md:p-8 relative overflow-hidden ring-1 ring-purple-500/30 dark:ring-purple-400/30">
+        <div className="glass-premium p-5 sm:p-7 md:p-8 relative overflow-hidden ring-1 ring-purple-500/30 dark:ring-purple-400/30">
           <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-purple-500/15 via-indigo-500/10 to-transparent rounded-full blur-2xl pointer-events-none"></div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center relative z-10">
@@ -165,41 +114,6 @@ export default function Experience() {
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Timeline */}
-        <div className="space-y-4 max-w-3xl">
-          {experiences.map((exp, index) => (
-            <div key={index} className="timeline-item group">
-              <div className="glass-card p-5 sm:p-6 transition-all duration-300">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2.5 sm:gap-3 mb-2">
-                      <Award className="w-4 h-4 sm:w-5 sm:h-5 text-purple-600 dark:text-purple-400 flex-shrink-0" />
-                      <span className="text-xs font-semibold text-purple-600 dark:text-purple-400 uppercase tracking-widest">
-                        {exp.type}
-                      </span>
-                      <span className="text-xs text-slate-500 dark:text-gray-500">• {exp.date}</span>
-                    </div>
-                    <h3 className="text-lg sm:text-xl font-bold mb-1 text-slate-900 dark:text-white group-hover:gradient-text transition-all">
-                      {exp.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm font-medium text-slate-500 dark:text-gray-400 mb-2">{exp.issuer}</p>
-                    <p className="text-slate-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">{exp.description}</p>
-                  </div>
-                  <a
-                    href={exp.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-600 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 transition-all flex-shrink-0 active:scale-95 min-h-[44px] min-w-[44px] flex items-center justify-center"
-                    aria-label={`View ${exp.title} certificate`}
-                  >
-                    <ExternalLink className="w-4 h-4 sm:w-5 sm:h-5" />
-                  </a>
-                </div>
-              </div>
-            </div>
-          ))}
         </div>
       </div>
     </section>
