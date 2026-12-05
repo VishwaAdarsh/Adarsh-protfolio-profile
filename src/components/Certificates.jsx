@@ -1,169 +1,136 @@
 import GlowCard from "@/components/ui/GlowCard";
-import { Award, BadgeCheck, FileText, ExternalLink } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { Award, FileText, BadgeCheck } from "lucide-react";
 
 const certificates = [
   {
-    title: "Prompt master competition",
+    title: "GenAI Powered Data Analytics Job Simulation",
+    issuer: "TATA • Forage",
+    date: "Nov 2026",
+    type: "Job Simulation",
+    credential: "Exploratory Data Analysis, AI Risk Profiling & Collections Strategy",
+    file: `${import.meta.env.BASE_URL}documents/TATA_GenAI_Data_Analytics.pdf`,
+  },
+  {
+    title: "Technology Job Simulation",
+    issuer: "Deloitte • Forage",
+    date: "Nov 2026",
+    type: "Job Simulation",
+    credential: "Practical Tasks in Coding & Software Development",
+    file: `${import.meta.env.BASE_URL}documents/Deloitte_Technology_Job_Simulation.pdf`,
+  },
+  {
+    title: "AI Tools & ChatGPT Workshop",
+    issuer: "be10X",
+    date: "Aug 2026",
+    type: "Workshop",
+    credential: "AI Presentations, Data Analysis & Rapid Debugging",
+    file: `${import.meta.env.BASE_URL}documents/be10X_AI_Tools_Certificate.pdf`,
+  },
+  {
+    title: "Introduction to SQL",
+    issuer: "Simplilearn SkillUP",
+    date: "Aug 2026",
+    type: "Course Completion",
+    credential: "Certificate Code: 10623990",
+    file: `${import.meta.env.BASE_URL}documents/Simplilearn_Introduction_to_SQL.pdf`,
+  },
+  {
+    title: "Prompt Master Competition",
     issuer: "Google Student Ambassador",
     date: "2025",
     type: "Professional Certificate",
-    file: "/documents/Google Certificate_Adarsh Vishwakarma.pdf",
-    order: 1
+    credential: "Prompt Engineering & Generative AI",
+    file: `${import.meta.env.BASE_URL}documents/Google Certificate_Adarsh Vishwakarma.pdf`,
   },
   {
     title: "Generative AI Certificate",
     issuer: "Outskill",
     date: "2025",
     type: "Completion",
-    file: "/documents/Adarsh_Vishwakarma_Certificate.pdf",
-    order: 2
+    credential: "Generative AI Workflows & Applications",
+    file: `${import.meta.env.BASE_URL}documents/Adarsh_Vishwakarma_Certificate.pdf`,
   },
   {
     title: "Databricks Fundamentals",
     issuer: "Databricks",
     date: "2025",
     type: "Accreditation",
-    file: "/documents/DATA_BRICKS CERTIFICATE.pdf",
-    order: 3
+    credential: "Lakehouse Architecture & Data Engineering",
+    file: `${import.meta.env.BASE_URL}documents/DATA_BRICKS CERTIFICATE.pdf`,
   },
   {
     title: "Essay Writing Competition",
     issuer: "Google Student Ambassador",
     date: "2025",
     type: "Participation",
-    file: "/documents/Google certificate essay writing.pdf",
-    order: 4
+    credential: "Technical Communication & Writing",
+    file: `${import.meta.env.BASE_URL}documents/Google certificate essay writing.pdf`,
   }
 ];
 
 export default function Certificates() {
-  const [isTimelineView] = useState(true);
-
-  if (isTimelineView) {
-    return (
-      <section id="certificates" className="py-24 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16 space-y-4">
-            <h2 className="text-3xl md:text-4xl font-bold text-white">Certifications</h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Professional credentials and achievements that validate my technical expertise.
-            </p>
-          </div>
-
-          {/* Desktop Timeline - Horizontal */}
-          <div className="hidden md:block">
-            <div className="relative py-12">
-              {/* Timeline Line */}
-              <div className="absolute top-1/2 left-0 right-0 h-1 bg-gradient-to-r from-purple-500/30 via-purple-500/50 to-blue-500/30 -translate-y-1/2"></div>
-
-              {/* Timeline Nodes */}
-              <div className="grid grid-cols-4 gap-8 relative z-10">
-                {certificates.map((cert, index) => (
-                  <div key={index} className="flex flex-col items-center">
-                    {/* Node Circle */}
-                    <div className="w-16 h-16 bg-black/80 rounded-full flex items-center justify-center border-4 border-purple-500 shadow-lg shadow-purple-500/50 mb-6 hover:scale-110 transition-transform duration-300 group cursor-pointer relative">
-                      <Award className="w-8 h-8 text-purple-400" />
-                      <div className="absolute inset-0 rounded-full border-2 border-purple-500/30 animate-pulse"></div>
-                    </div>
-
-                    {/* Card below node */}
-                    <GlowCard className="p-4 flex flex-col items-center text-center w-full hover:shadow-2xl transition-all duration-500 bg-black/40">
-                      <span className="text-xs uppercase tracking-wider text-purple-400 font-semibold mb-2">{cert.type}</span>
-                      <h3 className="text-sm font-bold text-white leading-tight mb-2 group-hover:text-purple-300 transition-colors">
-                        {cert.title}
-                      </h3>
-                      <p className="text-xs text-muted-foreground mb-3">{cert.issuer}</p>
-                      <p className="text-xs font-semibold text-blue-400 mb-3">{cert.date}</p>
-                      <Button variant="outline" className="w-full border-white/10 hover:bg-white/10 text-xs h-8 group-hover:border-purple-500/30" asChild>
-                        <a href={cert.file} target="_blank" rel="noopener noreferrer">
-                          <FileText className="mr-1 h-3 w-3" /> View
-                        </a>
-                      </Button>
-                    </GlowCard>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Mobile Timeline - Vertical */}
-          <div className="md:hidden">
-            <div className="relative pl-8">
-              {/* Vertical Timeline Line */}
-              <div className="absolute left-3 top-0 bottom-0 w-1 bg-gradient-to-b from-purple-500/30 via-purple-500/50 to-blue-500/30"></div>
-
-              <div className="space-y-12">
-                {certificates.map((cert, index) => (
-                  <div key={index} className="relative">
-                    {/* Node Circle */}
-                    <div className="absolute -left-6 top-0 w-4 h-4 bg-purple-500 rounded-full border-4 border-black/80 shadow-lg shadow-purple-500/50"></div>
-
-                    {/* Card */}
-                    <GlowCard className="p-6 hover:shadow-2xl transition-all duration-500 bg-black/40">
-                      <div className="space-y-3">
-                        <div className="flex items-start gap-3">
-                          <Award className="w-5 h-5 text-purple-400 mt-1 flex-shrink-0" />
-                          <div className="flex-grow">
-                            <span className="text-xs uppercase tracking-wider text-purple-400 font-semibold">{cert.type}</span>
-                            <h3 className="text-lg font-bold text-white leading-tight mt-1">
-                              {cert.title}
-                            </h3>
-                          </div>
-                        </div>
-                        <p className="text-sm text-muted-foreground">{cert.issuer}</p>
-                        <p className="text-sm font-semibold text-blue-400">{cert.date}</p>
-                        <Button variant="outline" className="w-full border-white/10 hover:bg-white/10 text-sm" asChild>
-                          <a href={cert.file} target="_blank" rel="noopener noreferrer">
-                            <FileText className="mr-2 h-4 w-4" /> View Certificate
-                          </a>
-                        </Button>
-                      </div>
-                    </GlowCard>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    );
-  }
-
-  // Fallback grid view (not used by default, but can be toggled)
   return (
-    <section id="certificates" className="py-24 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16 space-y-4">
-          <h2 className="text-3xl md:text-4xl font-bold text-white">Certifications</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Professional credentials and achievements that validate my technical expertise.
+    <section id="certificates" className="section relative overflow-hidden">
+      {/* Background blobs */}
+      <div className="absolute top-1/4 left-0 w-72 md:w-96 h-72 md:h-96 bg-purple-500/10 dark:bg-purple-600/15 rounded-full blur-2xl md:blur-3xl pointer-events-none"></div>
+      <div className="absolute bottom-0 right-1/4 w-72 md:w-96 h-72 md:h-96 bg-blue-500/10 dark:bg-blue-600/15 rounded-full blur-2xl md:blur-3xl pointer-events-none"></div>
+
+      <div className="section-container relative z-10">
+        <div className="mb-10 sm:mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-500/10 text-purple-700 dark:text-purple-300 text-xs font-semibold mb-3">
+            <BadgeCheck size={14} /> Verified Credentials
+          </div>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-2 text-slate-900 dark:text-white">
+            Certifications
+          </h2>
+          <div className="w-16 h-1 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full"></div>
+          <p className="text-slate-600 dark:text-gray-400 mt-3 sm:mt-4 max-w-2xl text-base sm:text-lg">
+            Industry simulations, technical courses, and recognitions that validate my engineering and AI skills.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
           {certificates.map((cert, index) => (
-            <GlowCard key={index} className="p-6 flex flex-col items-start gap-4 hover:shadow-2xl transition-all duration-500">
-              <div className="p-3 bg-purple-500/10 rounded-xl text-purple-400">
-                <Award size={32} />
-              </div>
+            <GlowCard
+              key={index}
+              className="p-5 sm:p-6 flex flex-col justify-between h-full group hover:scale-[1.01] transition-transform duration-300"
+            >
+              <div>
+                <div className="flex items-start justify-between gap-3 mb-4">
+                  <div className="p-2.5 rounded-xl bg-purple-100 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/20 text-purple-600 dark:text-purple-400">
+                    <Award className="w-5 h-5" />
+                  </div>
+                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-100 dark:bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-500/20">
+                    {cert.date}
+                  </span>
+                </div>
 
-              <div className="space-y-2 flex-grow">
-                <span className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">{cert.issuer}</span>
-                <h3 className="text-lg font-bold text-white leading-tight group-hover:text-purple-300 transition-colors">
+                <span className="text-[11px] uppercase tracking-wider text-purple-600 dark:text-purple-400 font-semibold block mb-1.5">
+                  {cert.type}
+                </span>
+
+                <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug mb-1.5 group-hover:text-purple-600 dark:group-hover:text-purple-300 transition-colors">
                   {cert.title}
                 </h3>
-                <p className="text-sm text-muted-foreground">{cert.type} • {cert.date}</p>
+
+                <p className="text-xs sm:text-sm font-medium text-slate-700 dark:text-gray-300 mb-2">
+                  {cert.issuer}
+                </p>
+
+                <p className="text-xs text-slate-500 dark:text-gray-400 leading-relaxed mb-5">
+                  {cert.credential}
+                </p>
               </div>
 
-              <div className="w-full pt-4 mt-auto">
-                <Button variant="outline" className="w-full border-white/10 hover:bg-white/10 text-sm group-hover:border-purple-500/30" asChild>
-                  <a href={cert.file} target="_blank" rel="noopener noreferrer">
-                    <FileText className="mr-2 h-4 w-4" /> View Certificate
-                  </a>
-                </Button>
-              </div>
+              <a
+                href={cert.file}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full btn-secondary flex items-center justify-center gap-2 text-xs sm:text-sm min-h-[44px] py-2"
+              >
+                <FileText className="w-4 h-4" />
+                View Certificate
+              </a>
             </GlowCard>
           ))}
         </div>

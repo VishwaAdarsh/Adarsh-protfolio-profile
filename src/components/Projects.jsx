@@ -1,6 +1,33 @@
-import { ExternalLink, Github, ArrowUpRight } from "lucide-react";
+import { ExternalLink, Github, ArrowUpRight, Sparkles } from "lucide-react";
 
 const projects = [
+  {
+    title: "Chroma Studio",
+    featured: "Top Pick • SaaS Creative Suite",
+    problem: "Creators and designers often juggle multiple disconnected tools for photo editing, social media templates, collages, carousels, and AI image generation without seamless cloud project syncing.",
+    solution: "Engineered an all-in-one creative SaaS studio featuring a Photo Editor, AI Image Generator, Templates Studio with 20+ category filters, Collage & Carousel builders, cloud project sync, storage quota tracking, and multi-provider authentication.",
+    tags: ["React", "Vite", "TailwindCSS", "Supabase", "Cloud Sync", "AI Studio"],
+    gradient: "from-fuchsia-600 via-purple-600 to-indigo-600",
+    liveLink: "https://chroma-studio-ecru.vercel.app/",
+  },
+  {
+    title: "CTRL + ALT + ESCAPE",
+    featured: "Interactive Web Game",
+    problem: "College tech-fest coding events often rely on static quizzes or basic forms that lack immersive gameplay, real-time team countdowns, and automated penalty or hint tracking.",
+    solution: "Built an interactive 4-stage cyberpunk escape-room web game (Binary Breaker, QR Quest, The Glitch, Omega Protocol) for TECHBIT 7.0 with a 20-minute mission timer, automated hint/wrong-key penalties, audio controls, and Supabase team progress sync with local fallback.",
+    tags: ["React", "Vite", "TailwindCSS", "Supabase", "Game Logic"],
+    gradient: "from-cyan-500 to-blue-600",
+    liveLink: "https://ctrl-alt-escape-game-two.vercel.app/",
+  },
+  {
+    title: "SUPERNOVA 2026 // Quantum Hack",
+    featured: "Hackathon Platform",
+    problem: "Managing college hackathon registrations, live slot availability, multi-member squad details, track selection, and fee payments manually across forms and spreadsheets leads to delays and errors.",
+    solution: "Developed an official hackathon web platform for Tolani College with live slot tracking, multi-step DUO/TRIO squad registration, track-based selection, UPI QR payment verification, NOVA AI assistant, Web Audio synth, and a live Render-hosted REST API.",
+    tags: ["HTML5", "TailwindCSS", "JavaScript", "REST API", "Render", "Web Audio"],
+    gradient: "from-violet-600 to-purple-600",
+    liveLink: "https://supernova-hackathon-frontend.vercel.app/",
+  },
   {
     title: "QR-Canvas Studio",
     problem: "Most online QR code generators provide only basic QR creation with limited customization. Advanced features such as logo embedding, custom shapes, gradients, multiple QR types, and scan validation are often unavailable or restricted.",
@@ -20,15 +47,6 @@ const projects = [
     githubLink: "https://github.com/VishwaAdarsh/TechBit-Attendence"
   },
   {
-    title: "Vishwa Solutions",
-    problem: "Many small businesses rely on phone calls, WhatsApp messages, and manual record-keeping to manage customer inquiries. Without a professional online presence, showcasing services, collecting project requests, and organizing customer information becomes difficult.",
-    solution: "Developed a responsive business website for Vishwa Solutions that showcases services, completed projects, and company information while providing an inquiry form for customers. Submitted inquiries are organized in an Excel-based system, allowing business owners to manage customer requests without requiring a dedicated database.",
-    tags: ["HTML5", "CSS3", "JavaScript", "GoogleSheets"],
-    gradient: "from-emerald-600 to-teal-600",
-    liveLink: "https://vishwasolutions.netlify.app/",
-    githubLink: "https://github.com/VishwaAdarsh/Vishwa-Solutions"
-  },
-  {
     title: "E-commerce Website",
     problem: "Traditional e-commerce experiences can become difficult to navigate, manage, and scale while providing customers with a seamless shopping journey.",
     solution: "Built a full-stack e-commerce platform with product discovery, secure authentication, cart and checkout workflows, order management, customer accounts, reviews, and an admin control system for managing products, inventory, customers, and orders.",
@@ -36,6 +54,15 @@ const projects = [
     gradient: "from-emerald-600 to-teal-600",
     liveLink: "https://e-commerce-website-bay-eight.vercel.app/",
     githubLink: "https://github.com/VishwaAdarsh/E-commerce-website.git"
+  },
+  {
+    title: "Vishwa Solutions",
+    problem: "Many small businesses rely on phone calls, WhatsApp messages, and manual record-keeping to manage customer inquiries. Without a professional online presence, showcasing services, collecting project requests, and organizing customer information becomes difficult.",
+    solution: "Developed a responsive business website for Vishwa Solutions that showcases services, completed projects, and company information while providing an inquiry form for customers. Submitted inquiries are organized in an Excel-based system, allowing business owners to manage customer requests without requiring a dedicated database.",
+    tags: ["HTML5", "CSS3", "JavaScript", "GoogleSheets"],
+    gradient: "from-emerald-600 to-teal-600",
+    liveLink: "https://vishwasolutions.netlify.app/",
+    githubLink: "https://github.com/VishwaAdarsh/Vishwa-Solutions"
   }
 ];
 
@@ -59,20 +86,28 @@ export default function Projects() {
           {projects.map((project, index) => (
             <div
               key={index}
-              className="group glass-premium p-5 sm:p-7 md:p-8 overflow-hidden flex flex-col h-full hover:scale-[1.01] sm:hover:scale-[1.02] transition-transform duration-300"
+              className={`group glass-premium p-5 sm:p-7 md:p-8 overflow-hidden flex flex-col h-full hover:scale-[1.01] sm:hover:scale-[1.02] transition-transform duration-300 ${
+                index === 0 ? "lg:col-span-2 ring-1 ring-purple-500/30 dark:ring-purple-400/30" : ""
+              }`}
             >
               {/* Gradient accent bar */}
               <div className={`h-1 w-12 bg-gradient-to-r ${project.gradient} rounded-full mb-5 group-hover:w-full transition-all duration-500`}></div>
 
               {/* Header */}
-              <div className="mb-5">
-                <h3 className="text-xl sm:text-2xl md:text-3xl font-bold mb-2 text-slate-900 dark:text-white group-hover:gradient-text transition-all">
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 dark:text-white group-hover:gradient-text transition-all">
                   {project.title}
                 </h3>
+                {project.featured && (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-100 dark:bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-500/30">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    {project.featured}
+                  </span>
+                )}
               </div>
 
               {/* Problem & Solution */}
-              <div className="space-y-4 mb-6 flex-grow">
+              <div className={`space-y-4 mb-6 flex-grow ${index === 0 ? "grid grid-cols-1 md:grid-cols-2 gap-6 space-y-0" : ""}`}>
                 <div>
                   <p className="text-xs font-semibold text-purple-600 dark:text-purple-400 uppercase tracking-widest mb-1.5">
                     Problem
@@ -115,15 +150,17 @@ export default function Projects() {
                   <ExternalLink className="w-4 h-4" />
                   Live Demo
                 </a>
-                <a
-                  href={project.githubLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 btn-secondary flex items-center justify-center gap-2 text-sm min-h-[44px]"
-                >
-                  <Github className="w-4 h-4" />
-                  Source Code
-                </a>
+                {project.githubLink && (
+                  <a
+                    href={project.githubLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 btn-secondary flex items-center justify-center gap-2 text-sm min-h-[44px]"
+                  >
+                    <Github className="w-4 h-4" />
+                    Source Code
+                  </a>
+                )}
               </div>
             </div>
           ))}

@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Education from "@/components/Education";
 import Documents from "./components/Documents";
+import Certificates from "@/components/Certificates";
 import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
@@ -24,6 +25,7 @@ function App() {
         <About />
         <Education />
         <Documents />
+        <Certificates />
         <Skills />
         <Projects />
         <Experience />
