@@ -13,6 +13,7 @@ import Resume from "@/components/Resume";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import CursorGlow from "@/components/CursorGlow";
+import DevPreloader from "@/components/DevPreloader";
 import { ScrollProgressBar } from "@/components/motion/MotionPrimitives";
 
 function App() {
@@ -27,6 +28,7 @@ function App() {
             Skip to content
           </a>
 
+          <DevPreloader />
           <ScrollProgressBar />
           <CursorGlow />
           <Navbar />
