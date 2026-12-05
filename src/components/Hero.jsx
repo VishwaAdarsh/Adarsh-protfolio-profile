@@ -60,18 +60,23 @@ export default function Hero() {
           }}
         />
 
-        {/* 3. Subtle Top Meta Strip (below floating navbar) */}
+        {/* 3. Subtle Top Meta Strip (below floating navbar, fades out on scroll) */}
         <M.div
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.85, ease: EASE_OUT_EXPO }}
-          className="hidden sm:flex items-center justify-between absolute top-24 left-6 right-6 max-w-[1200px] mx-auto z-20 text-xs font-mono uppercase tracking-widest text-[#B8C9BD] pointer-events-none"
+          className="hidden sm:block absolute top-24 left-6 right-6 max-w-[1200px] mx-auto z-20 pointer-events-none"
         >
-          <span className="inline-flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#2DEB6A] animate-pulse"></span>
-            Currently: B.Sc.IT Student
-          </span>
-          <span>Based in: Mumbai</span>
+          <div
+            style={{ opacity: "clamp(0, calc(1 - var(--p, 0) * 3), 1)" }}
+            className="flex items-center justify-between text-xs font-mono uppercase tracking-widest text-[#B8C9BD]"
+          >
+            <span className="inline-flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#2DEB6A] animate-pulse"></span>
+              Currently: B.Sc.IT Student
+            </span>
+            <span>Based in: Mumbai</span>
+          </div>
         </M.div>
 
         {/* 4. Name & Designation Block (rises in on load, drifts up on scroll) */}

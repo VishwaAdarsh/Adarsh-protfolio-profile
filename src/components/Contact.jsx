@@ -23,10 +23,10 @@ export default function Contact() {
             <div>
               <a
                 href="mailto:vishwakarma1917adarsh@gmail.com"
-                className="btn-primary glow-button inline-flex items-center justify-center gap-2.5 sm:gap-3 group text-sm sm:text-base md:text-lg px-5 sm:px-8 py-3.5 sm:py-4 max-w-full min-h-[48px]"
+                className="btn-primary glow-button inline-flex items-center justify-center gap-2 sm:gap-3 group text-[13px] sm:text-base md:text-lg px-4 sm:px-8 py-3.5 sm:py-4 max-w-full min-h-[48px]"
               >
-                <Mail className="w-5 h-5 sm:w-6 sm:h-6 group-hover:scale-110 transition-transform flex-shrink-0" />
-                <span className="break-all sm:break-normal font-medium">vishwakarma1917adarsh@gmail.com</span>
+                <Mail className="w-4 h-4 sm:w-6 sm:h-6 group-hover:scale-110 transition-transform flex-shrink-0" />
+                <span className="whitespace-nowrap font-medium">vishwakarma1917adarsh@gmail.com</span>
               </a>
             </div>
 

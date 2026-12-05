@@ -34,8 +34,8 @@ export function useHeroScroll(ref) {
 
       const rect = el.getBoundingClientRect();
       const y = clamp(-rect.top / maxScroll);
-      const p = easeOutCubic(clamp(y / 0.55));
-      const q = easeOutCubic(clamp((y - 0.4) / 0.5));
+      const p = easeOutCubic(clamp(y / 0.45));
+      const q = easeOutCubic(clamp((y - 0.32) / 0.45));
 
       el.style.setProperty("--p", p.toFixed(4));
       el.style.setProperty("--q", q.toFixed(4));

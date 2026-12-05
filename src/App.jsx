@@ -19,7 +19,7 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       <LazyMotion features={domAnimation}>
-        <div className="min-h-screen bg-[#F5FAF6] dark:bg-[#070A08] text-[#08140C] dark:text-[#F2F7F4] font-sans selection:bg-purple-500/30 overflow-x-hidden transition-colors duration-300">
+        <div className="min-h-screen bg-[#F5FAF6] dark:bg-[#070A08] text-[#08140C] dark:text-[#F2F7F4] font-sans selection:bg-purple-500/30 overflow-x-clip transition-colors duration-300">
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#2DEB6A] focus:text-[#04120A] focus:font-semibold"

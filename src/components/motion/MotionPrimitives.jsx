@@ -31,7 +31,7 @@ export function Reveal({ children, delay = 0, y = 24, className = "" }) {
     <M.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: 0.02 }}
       transition={{ duration: 0.55, delay, ease: EASE_OUT_EXPO }}
       className={className}
     >
@@ -48,7 +48,7 @@ export function Stagger({ children, staggerDelay = 0.07, className = "" }) {
     <M.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: 0.01 }}
       variants={{
         hidden: {},
         visible: {
