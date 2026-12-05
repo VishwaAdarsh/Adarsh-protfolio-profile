@@ -24,14 +24,15 @@ export function ScrollProgressBar() {
 }
 
 /**
- * Scroll reveal wrapper: fade + y translate once when entering viewport.
+ * Bidirectional scroll reveal wrapper: unblurs + slides in when entering viewport,
+ * blurs + fades back out when scrolling away.
  */
-export function Reveal({ children, delay = 0, y = 24, className = "" }) {
+export function Reveal({ children, delay = 0, y = 26, x = 0, className = "" }) {
   return (
     <M.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.02 }}
+      initial={{ opacity: 0, y, x, scale: 0.98, filter: "blur(6px)" }}
+      whileInView={{ opacity: 1, y: 0, x: 0, scale: 1, filter: "blur(0px)" }}
+      viewport={{ once: false, amount: 0.05 }}
       transition={{ duration: 0.55, delay, ease: EASE_OUT_EXPO }}
       className={className}
     >
@@ -41,14 +42,14 @@ export function Reveal({ children, delay = 0, y = 24, className = "" }) {
 }
 
 /**
- * Stagger container & item for card grids and chip lists.
+ * Bidirectional stagger container & item for card grids and chip lists.
  */
-export function Stagger({ children, staggerDelay = 0.07, className = "" }) {
+export function Stagger({ children, staggerDelay = 0.06, className = "" }) {
   return (
     <M.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.01 }}
+      viewport={{ once: false, amount: 0.02 }}
       variants={{
         hidden: {},
         visible: {
@@ -64,15 +65,16 @@ export function Stagger({ children, staggerDelay = 0.07, className = "" }) {
   );
 }
 
-export function StaggerItem({ children, y = 24, scale = 1, className = "" }) {
+export function StaggerItem({ children, y = 24, scale = 0.97, className = "" }) {
   return (
     <M.div
       variants={{
-        hidden: { opacity: 0, y, scale },
+        hidden: { opacity: 0, y, scale, filter: "blur(6px)" },
         visible: {
           opacity: 1,
           y: 0,
           scale: 1,
+          filter: "blur(0px)",
           transition: { duration: 0.5, ease: EASE_OUT_EXPO },
         },
       }}
@@ -93,9 +95,9 @@ export function SectionHeader({ title, subtitle, badge, align = "left" }) {
     <div className={`mb-10 sm:mb-14 ${isCentered ? "text-center flex flex-col items-center" : ""}`}>
       {badge && <div className="mb-3">{badge}</div>}
       <M.h2
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
+        initial={{ opacity: 0, y: 20, filter: "blur(5px)" }}
+        whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+        viewport={{ once: false, amount: 0.15 }}
         transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
         className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 text-slate-900 dark:text-white"
       >
@@ -104,17 +106,17 @@ export function SectionHeader({ title, subtitle, badge, align = "left" }) {
       <M.div
         initial={{ scaleX: 0 }}
         whileInView={{ scaleX: 1 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.5, delay: 0.1, ease: EASE_OUT_EXPO }}
+        viewport={{ once: false, amount: 0.15 }}
+        transition={{ duration: 0.5, delay: 0.08, ease: EASE_OUT_EXPO }}
         style={{ transformOrigin: isCentered ? "center" : "left" }}
         className="w-16 h-1 bg-gradient-to-r from-[#0E7A3A] to-[#4D7C0F] dark:from-[#2DEB6A] dark:to-[#C6F75A] rounded-full"
       />
       {subtitle && (
         <M.p
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, delay: 0.15, ease: EASE_OUT_EXPO }}
+          initial={{ opacity: 0, y: 12, filter: "blur(4px)" }}
+          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.5, delay: 0.12, ease: EASE_OUT_EXPO }}
           className={`text-slate-600 dark:text-gray-400 mt-3 sm:mt-4 max-w-2xl text-base sm:text-lg ${
             isCentered ? "mx-auto" : ""
           }`}

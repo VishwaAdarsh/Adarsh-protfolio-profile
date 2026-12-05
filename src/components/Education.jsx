@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { GraduationCap, Calendar, MapPin, Award } from "lucide-react";
-import { m as M, useScroll } from "motion/react";
+import { m as M, useScroll, useSpring, useTransform } from "motion/react";
 import { SectionHeader, Reveal } from "@/components/motion/MotionPrimitives";
 
 const educationData = [
@@ -47,8 +47,16 @@ export default function Education() {
   const timelineRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: timelineRef,
-    offset: ["start 80%", "end 60%"],
+    offset: ["start 75%", "end 55%"],
   });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
+  const tipTop = useTransform(smoothProgress, [0, 1], ["0%", "100%"]);
 
   return (
     <section id="education" className="section relative overflow-hidden">
@@ -68,18 +76,26 @@ export default function Education() {
           subtitle="My academic qualifications and educational background."
         />
 
-        {/* Scroll-linked Vertical Timeline (Desktop center alternating, Mobile left-aligned) */}
-        <div ref={timelineRef} className="relative">
-          {/* Base Line */}
+        {/* Scroll-linked Vertical Timeline with Spring Glow & Traveling Pulse Orb */}
+        <div ref={timelineRef} className="relative py-2">
+          {/* Base Track Line */}
           <div
             aria-hidden="true"
-            className="absolute left-4 lg:left-1/2 top-0 bottom-0 w-px bg-[#D6E6DB] dark:bg-[#1C261F] lg:-translate-x-1/2"
+            className="absolute left-4 lg:left-1/2 top-0 bottom-0 w-[2px] bg-[#D6E6DB] dark:bg-[#1C261F] lg:-translate-x-1/2 rounded-full"
           />
-          {/* Animated Green Progress Line */}
+
+          {/* Glowing Active Progress Line */}
           <M.div
             aria-hidden="true"
-            style={{ scaleY: scrollYProgress, transformOrigin: "top" }}
-            className="absolute left-4 lg:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#0E7A3A] to-[#4D7C0F] dark:from-[#2DEB6A] dark:to-[#C6F75A] lg:-translate-x-1/2"
+            style={{ scaleY: smoothProgress, transformOrigin: "top" }}
+            className="absolute left-4 lg:left-1/2 top-0 bottom-0 w-[3px] bg-gradient-to-b from-[#0E7A3A] via-[#2DEB6A] to-[#4D7C0F] dark:from-[#2DEB6A] dark:via-[#6CF59A] dark:to-[#C6F75A] lg:-translate-x-1/2 rounded-full shadow-[0_0_14px_rgba(45,235,106,0.55)]"
+          />
+
+          {/* Traveling Glowing Energy Tip along the line */}
+          <M.div
+            aria-hidden="true"
+            style={{ top: tipTop }}
+            className="absolute left-4 lg:left-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-[#C6F75A] border-2 border-[#2DEB6A] shadow-[0_0_16px_#2DEB6A,0_0_32px_rgba(45,235,106,0.6)] z-20 pointer-events-none"
           />
 
           <div className="space-y-8 lg:space-y-12">
@@ -89,12 +105,12 @@ export default function Education() {
                 <div key={index} className="relative grid grid-cols-1 lg:grid-cols-12 items-start">
                   {/* Timeline Node Dot */}
                   <M.div
-                    initial={{ scale: 0.6, opacity: 0 }}
-                    whileInView={{ scale: 1, opacity: 1 }}
-                    viewport={{ once: true, amount: 0.5 }}
+                    initial={{ scale: 0.6, opacity: 0.35 }}
+                    whileInView={{ scale: 1.1, opacity: 1 }}
+                    viewport={{ once: false, amount: 0.4 }}
                     transition={{ duration: 0.35 }}
                     aria-hidden="true"
-                    className="absolute left-4 lg:left-1/2 top-7 w-3.5 h-3.5 rounded-full bg-[#0E7A3A] dark:bg-[#2DEB6A] ring-4 ring-[#F5FAF6] dark:ring-[#070A08] -translate-x-1/2 z-10 shadow-[0_0_12px_rgba(45,235,106,0.5)]"
+                    className="absolute left-4 lg:left-1/2 top-7 w-4 h-4 rounded-full bg-[#0E7A3A] dark:bg-[#2DEB6A] ring-4 ring-[#F5FAF6] dark:ring-[#070A08] -translate-x-1/2 z-10 shadow-[0_0_14px_rgba(45,235,106,0.6)]"
                   />
 
                   <div
@@ -104,7 +120,7 @@ export default function Education() {
                         : "lg:col-span-5 lg:col-start-8 lg:pl-8"
                     }`}
                   >
-                    <Reveal delay={index * 0.08}>
+                    <Reveal delay={index * 0.06} x={isLeft ? -24 : 24} y={16}>
                       <div className="glass-2 p-5 sm:p-6 md:p-7 relative overflow-hidden group">
                         <div className="flex items-start gap-3 sm:gap-4 mb-4">
                           <div className="p-2.5 bg-purple-100 dark:bg-purple-500/10 rounded-xl border border-purple-200 dark:border-purple-500/20 text-purple-600 dark:text-purple-400 flex-shrink-0">
