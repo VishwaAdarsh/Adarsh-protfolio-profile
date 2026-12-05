@@ -1,5 +1,6 @@
 import GlowCard from "@/components/ui/GlowCard";
 import { Award, FileText, BadgeCheck } from "lucide-react";
+import { SectionHeader, Stagger, StaggerItem } from "@/components/motion/MotionPrimitives";
 
 const certificates = [
   {
@@ -72,68 +73,70 @@ export default function Certificates() {
   return (
     <section id="certificates" className="section relative overflow-hidden">
       {/* Background blobs */}
-      <div className="absolute top-1/4 left-0 w-72 md:w-96 h-72 md:h-96 bg-purple-500/10 dark:bg-purple-600/15 rounded-full blur-2xl md:blur-3xl pointer-events-none"></div>
-      <div className="absolute bottom-0 right-1/4 w-72 md:w-96 h-72 md:h-96 bg-blue-500/10 dark:bg-blue-600/15 rounded-full blur-2xl md:blur-3xl pointer-events-none"></div>
+      <div
+        aria-hidden="true"
+        className="absolute top-1/4 left-0 w-72 md:w-96 h-72 md:h-96 bg-purple-500/10 dark:bg-[#2DEB6A]/[0.07] rounded-full blur-2xl md:blur-3xl pointer-events-none"
+      ></div>
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 right-1/4 w-72 md:w-96 h-72 md:h-96 bg-blue-500/10 dark:bg-[#C6F75A]/[0.05] rounded-full blur-2xl md:blur-3xl pointer-events-none"
+      ></div>
 
       <div className="section-container relative z-10">
-        <div className="mb-10 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-500/10 text-purple-700 dark:text-purple-300 text-xs font-semibold mb-3">
-            <BadgeCheck size={14} /> Verified Credentials
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-2 text-slate-900 dark:text-white">
-            Certifications
-          </h2>
-          <div className="w-16 h-1 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full"></div>
-          <p className="text-slate-600 dark:text-gray-400 mt-3 sm:mt-4 max-w-2xl text-base sm:text-lg">
-            Industry simulations, technical courses, and recognitions that validate my engineering and AI skills.
-          </p>
-        </div>
+        <SectionHeader
+          title="Certifications"
+          subtitle="Industry simulations, technical courses, and recognitions that validate my engineering and AI skills."
+          badge={
+            <div className="glass-1 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[#0E7A3A] dark:text-[#6CF59A] text-xs font-semibold">
+              <BadgeCheck size={14} /> Verified Credentials
+            </div>
+          }
+        />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        <Stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
           {certificates.map((cert, index) => (
-            <GlowCard
-              key={index}
-              className="p-5 sm:p-6 flex flex-col justify-between h-full group hover:scale-[1.01] transition-transform duration-300"
-            >
-              <div>
-                <div className="flex items-start justify-between gap-3 mb-4">
-                  <div className="p-2.5 rounded-xl bg-purple-100 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/20 text-purple-600 dark:text-purple-400">
-                    <Award className="w-5 h-5" />
+            <StaggerItem key={index}>
+              <GlowCard className="p-5 sm:p-6 flex flex-col justify-between h-full">
+                <div>
+                  <div className="flex items-start justify-between gap-3 mb-4">
+                    <div className="p-2.5 rounded-xl bg-purple-100 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/20 text-[#0E7A3A] dark:text-[#2DEB6A]">
+                      <Award className="w-5 h-5" />
+                    </div>
+                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-100 dark:bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-500/20">
+                      {cert.date}
+                    </span>
                   </div>
-                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-100 dark:bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-500/20">
-                    {cert.date}
+
+                  <span className="text-[11px] uppercase tracking-wider text-[#0E7A3A] dark:text-[#2DEB6A] font-semibold block mb-1.5">
+                    {cert.type}
                   </span>
+
+                  <h3 className="text-base sm:text-lg font-bold text-[#08140C] dark:text-[#F2F7F4] leading-snug mb-1.5 group-hover:text-[#0E7A3A] dark:group-hover:text-[#6CF59A] transition-colors">
+                    {cert.title}
+                  </h3>
+
+                  <p className="text-xs sm:text-sm font-medium text-[#4A5D52] dark:text-[#C9D6CE] mb-2">
+                    {cert.issuer}
+                  </p>
+
+                  <p className="text-xs text-[#4A5D52] dark:text-[#9AABA1] leading-relaxed mb-5">
+                    {cert.credential}
+                  </p>
                 </div>
 
-                <span className="text-[11px] uppercase tracking-wider text-purple-600 dark:text-purple-400 font-semibold block mb-1.5">
-                  {cert.type}
-                </span>
-
-                <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug mb-1.5 group-hover:text-purple-600 dark:group-hover:text-purple-300 transition-colors">
-                  {cert.title}
-                </h3>
-
-                <p className="text-xs sm:text-sm font-medium text-slate-700 dark:text-gray-300 mb-2">
-                  {cert.issuer}
-                </p>
-
-                <p className="text-xs text-slate-500 dark:text-gray-400 leading-relaxed mb-5">
-                  {cert.credential}
-                </p>
-              </div>
-
-              <a
-                href={cert.file}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full btn-secondary flex items-center justify-center gap-2 text-xs sm:text-sm min-h-[44px] py-2"
-              >
-                <FileText className="w-4 h-4" />
-                View Certificate
-              </a>
-            </GlowCard>
+                <a
+                  href={cert.file}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full btn-secondary flex items-center justify-center gap-2 text-xs sm:text-sm min-h-[44px] py-2"
+                >
+                  <FileText className="w-4 h-4" />
+                  View Certificate
+                </a>
+              </GlowCard>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </div>
     </section>
   );

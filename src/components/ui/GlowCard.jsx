@@ -1,58 +1,52 @@
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect } from "react";
 import { cn } from "@/lib/utils";
 
-export default function GlowCard({ children, className, ...props }) {
-    const cardRef = useRef(null);
+export default function GlowCard({ children, className, level = "2", ...props }) {
+  const cardRef = useRef(null);
 
-    useEffect(() => {
-        const card = cardRef.current;
-        if (!card) return;
-        if (typeof window === 'undefined') return;
-        if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  useEffect(() => {
+    const card = cardRef.current;
+    if (!card || typeof window === "undefined") return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-        const handleMouseMove = (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
+    let raf = 0;
+    let lastX = 0;
+    let lastY = 0;
 
-            card.style.setProperty("--mouse-x", `${x}px`);
-            card.style.setProperty("--mouse-y", `${y}px`);
-        };
+    const update = () => {
+      raf = 0;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${lastX - rect.left}px`);
+      card.style.setProperty("--my", `${lastY - rect.top}px`);
+    };
 
-        card.addEventListener("mousemove", handleMouseMove, { passive: true });
-        return () => {
-            card.removeEventListener("mousemove", handleMouseMove);
-        };
-    }, []);
+    const handlePointerMove = (e) => {
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (!raf) raf = requestAnimationFrame(update);
+    };
 
-    return (
-        <div
-            ref={cardRef}
-            className={cn(
-                "relative rounded-xl border border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-black/40 shadow-sm dark:shadow-none overflow-hidden group transition-all duration-300",
-                className
-            )}
-            {...props}
-        >
-            {/* Light Gradient Overlay */}
-            <div
-                className="pointer-events-none absolute -inset-px opacity-0 group-hover:opacity-100 transition duration-300"
-                style={{
-                    background: `radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), rgba(139,92,246,0.1), transparent 40%)`,
-                }}
-            />
-            {/* Border Glow */}
-            <div
-                className="pointer-events-none absolute -inset-px opacity-0 group-hover:opacity-100 transition duration-500"
-                style={{
-                    background: `radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), rgba(139, 92, 246, 0.35), transparent 40%)`,
-                    zIndex: -1
-                }}
-            />
+    card.addEventListener("pointermove", handlePointerMove, { passive: true });
+    return () => {
+      card.removeEventListener("pointermove", handlePointerMove);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
 
-            <div className="relative h-full">
-                {children}
-            </div>
-        </div>
-    );
+  const glassClass = level === "3" ? "glass-3" : level === "1" ? "glass-1" : "glass-2";
+
+  return (
+    <div
+      ref={cardRef}
+      className={cn(
+        "spotlight-card relative overflow-hidden group",
+        glassClass,
+        className
+      )}
+      {...props}
+    >
+      <div className="relative z-10 h-full">{children}</div>
+    </div>
+  );
 }

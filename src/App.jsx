@@ -1,3 +1,4 @@
+import { LazyMotion, domAnimation, MotionConfig } from "motion/react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -12,31 +13,42 @@ import Resume from "@/components/Resume";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import CursorGlow from "@/components/CursorGlow";
-
+import { ScrollProgressBar } from "@/components/motion/MotionPrimitives";
 
 function App() {
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-gradient-to-b dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 text-slate-900 dark:text-white font-sans selection:bg-purple-500/30 overflow-x-hidden transition-colors duration-300">
-      <CursorGlow />
-      <Navbar />
+    <MotionConfig reducedMotion="user">
+      <LazyMotion features={domAnimation}>
+        <div className="min-h-screen bg-[#F5FAF6] dark:bg-[#070A08] text-[#08140C] dark:text-[#F2F7F4] font-sans selection:bg-purple-500/30 overflow-x-hidden transition-colors duration-300">
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#2DEB6A] focus:text-[#04120A] focus:font-semibold"
+          >
+            Skip to content
+          </a>
 
-      <main className="flex flex-col">
-        <Hero />
-        <About />
-        <Education />
-        <Documents />
-        <Certificates />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Gallery />
-        <Resume />
-        <Contact />
+          <ScrollProgressBar />
+          <CursorGlow />
+          <Navbar />
 
-      </main>
+          <main id="main-content" className="flex flex-col">
+            <Hero />
+            <About />
+            <Education />
+            <Documents />
+            <Certificates />
+            <Skills />
+            <Projects />
+            <Experience />
+            <Gallery />
+            <Resume />
+            <Contact />
+          </main>
 
-      <Footer />
-    </div>
+          <Footer />
+        </div>
+      </LazyMotion>
+    </MotionConfig>
   );
 }
 

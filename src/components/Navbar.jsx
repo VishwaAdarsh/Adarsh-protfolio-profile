@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Menu, X, Sun, Moon } from "lucide-react";
+import { m as M, AnimatePresence } from "motion/react";
 import { useTheme } from "@/context/useTheme";
 
 export default function Navbar() {
@@ -9,11 +10,20 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
+      setIsScrolled(window.scrollY > 40);
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setIsMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isMobileMenuOpen]);
 
   const navLinks = [
     { name: "About", href: "#about" },
@@ -33,114 +43,103 @@ export default function Navbar() {
   };
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
-        ? "bg-white/85 dark:bg-slate-950/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-purple-500/20 shadow-sm dark:shadow-[0_4px_25px_rgba(45,235,106,0.12)]"
-        : "bg-white/50 dark:bg-slate-950/40 backdrop-blur-md border-b border-slate-200/40 dark:border-white/5"
+    <header className="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3 md:pt-4 pointer-events-none">
+      <M.nav
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        aria-label="Primary navigation"
+        className={`pointer-events-auto mx-auto max-w-[920px] glass-1 rounded-full transition-all duration-300 px-4 sm:px-6 flex items-center justify-between ${
+          isScrolled ? "h-14 shadow-lg" : "h-16"
         }`}
-    >
-      <div className="section-container h-16 md:h-20 flex items-center justify-between">
+      >
         {/* Logo */}
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="group relative flex items-center focus:outline-none"
+          className="group relative flex items-center focus:outline-none min-h-[44px]"
           aria-label="Scroll to top"
         >
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <img
               src="./adarsh1.png"
               alt="Adarsh Logo"
-              width="44"
-              height="44"
-              className="w-10 h-10 md:w-11 md:h-11 rounded-full object-cover border border-purple-500/30 shadow-[0_0_12px_rgba(45,235,106,0.3)] transition-transform duration-300 group-hover:scale-105"
+              width="36"
+              height="36"
+              className="w-9 h-9 rounded-full object-cover border border-[#1C261F]/20 dark:border-[#2DEB6A]/30 transition-transform duration-300 group-hover:scale-105"
             />
-
-            <span className="text-xl md:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 dark:from-purple-400 dark:via-indigo-300 dark:to-blue-400 bg-clip-text text-transparent transition-all duration-300">
-              Adarsh<span className="text-purple-500 dark:text-purple-400 group-hover:text-blue-500 transition-colors">.</span>
+            <span className="text-lg md:text-xl font-extrabold tracking-tight gradient-text">
+              Adarsh<span className="text-[#0E7A3A] dark:text-[#2DEB6A]">.</span>
             </span>
           </div>
         </button>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-6 lg:gap-8">
+        <div className="hidden md:flex items-center gap-5 lg:gap-7">
           {navLinks.map((link) => (
             <button
               key={link.name}
               onClick={() => scrollToSection(link.href)}
-              className="text-slate-600 hover:text-slate-900 dark:text-gray-300 dark:hover:text-white font-medium text-sm transition-all duration-300 relative py-1 group focus:outline-none"
+              className="text-[#4A5D52] dark:text-[#9AABA1] hover:text-[#0E7A3A] dark:hover:text-[#2DEB6A] font-medium text-sm transition-colors duration-200 relative py-1.5 group focus:outline-none"
             >
-              <span className="group-hover:text-purple-600 dark:group-hover:text-purple-200 transition-colors">
-                {link.name}
-              </span>
-              <span className="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-purple-500 to-blue-500 rounded-full scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+              <span>{link.name}</span>
+              <span className="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-[#0E7A3A] to-[#4D7C0F] dark:from-[#2DEB6A] dark:to-[#C6F75A] rounded-full scale-x-0 group-hover:scale-x-100 transition-transform duration-200 origin-left"></span>
             </button>
           ))}
-
-          {/* Theme Toggle Button (Desktop) */}
-          <button
-            onClick={toggleTheme}
-            className="p-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100/80 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 transition-all duration-300 focus:outline-none active:scale-95"
-            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-            title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-          >
-            {theme === "dark" ? (
-              <Sun size={19} className="text-amber-400 animate-spin-slow hover:scale-110 transition-transform" />
-            ) : (
-              <Moon size={19} className="text-purple-600 hover:scale-110 transition-transform" />
-            )}
-          </button>
         </div>
 
-        {/* Mobile Header Right (Theme Toggle + Hamburger) */}
-        <div className="flex items-center gap-2 md:hidden">
+        {/* Right Controls */}
+        <div className="flex items-center gap-2">
           <button
             onClick={toggleTheme}
-            className="p-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100/80 dark:bg-white/5 text-slate-700 dark:text-gray-300 active:scale-95 transition-all"
-            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            className="p-2 rounded-full bg-white/80 dark:bg-[#111713] border border-[#D6E6DB] dark:border-[#1C261F] text-[#0E7A3A] dark:text-[#2DEB6A] hover:border-[#0E7A3A] dark:hover:border-[#2DEB6A] transition-colors duration-200 min-w-[40px] min-h-[40px] flex items-center justify-center"
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
           >
-            {theme === "dark" ? (
-              <Sun size={18} className="text-amber-400" />
-            ) : (
-              <Moon size={18} className="text-purple-600" />
-            )}
+            <M.span
+              key={theme}
+              initial={{ rotate: -180, opacity: 0 }}
+              animate={{ rotate: 0, opacity: 1 }}
+              transition={{ duration: 0.25 }}
+              className="flex items-center justify-center"
+            >
+              {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </M.span>
           </button>
 
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="p-2.5 text-slate-700 dark:text-gray-300 bg-slate-100/80 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 rounded-xl border border-slate-200 dark:border-white/10 transition-all duration-300 focus:outline-none active:scale-95"
-            aria-label="Toggle menu"
+            className="md:hidden p-2 text-[#08140C] dark:text-[#F2F7F4] bg-white/80 dark:bg-[#111713] rounded-full border border-[#D6E6DB] dark:border-[#1C261F] transition-colors duration-200 min-w-[40px] min-h-[40px] flex items-center justify-center"
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMobileMenuOpen}
           >
-            {isMobileMenuOpen ? (
-              <X size={20} className="text-purple-600 dark:text-purple-400" />
-            ) : (
-              <Menu size={20} />
-            )}
+            {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
-      </div>
+      </M.nav>
 
-      {/* Mobile Dropdown Menu */}
-      <div
-        className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${isMobileMenuOpen
-          ? "max-h-96 opacity-100 border-b border-slate-200 dark:border-purple-500/20 shadow-xl"
-          : "max-h-0 opacity-0"
-          } bg-white/95 dark:bg-slate-950/95 backdrop-blur-2xl`}
-      >
-        <div className="section-container py-3 space-y-1">
-          {navLinks.map((link) => (
-            <button
-              key={link.name}
-              onClick={() => scrollToSection(link.href)}
-              className="w-full text-left px-4 py-3 min-h-[44px] text-base font-medium text-slate-700 dark:text-gray-300 hover:text-purple-600 dark:hover:text-white hover:bg-purple-50 dark:hover:bg-purple-500/10 rounded-xl transition-all duration-200 flex items-center justify-between group active:scale-[0.99]"
-            >
-              <span className="group-hover:text-purple-600 dark:group-hover:text-purple-300 transition-colors">
-                {link.name}
-              </span>
-              <span className="w-1.5 h-1.5 rounded-full bg-purple-600 dark:bg-purple-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
-            </button>
-          ))}
-        </div>
-      </div>
-    </nav>
+      {/* Mobile Glass-3 Sheet */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <M.div
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="pointer-events-auto md:hidden mt-2 mx-auto max-w-[920px] glass-3 rounded-2xl p-4 space-y-1.5"
+          >
+            {navLinks.map((link) => (
+              <button
+                key={link.name}
+                onClick={() => scrollToSection(link.href)}
+                className="w-full text-left px-4 min-h-[48px] text-base font-medium text-[#08140C] dark:text-[#F2F7F4] hover:text-[#0E7A3A] dark:hover:text-[#2DEB6A] hover:bg-[#DDF7E6]/60 dark:hover:bg-[#2DEB6A]/10 rounded-xl transition-colors duration-200 flex items-center justify-between"
+              >
+                <span>{link.name}</span>
+                <span className="text-[#0E7A3A] dark:text-[#2DEB6A] text-sm">→</span>
+              </button>
+            ))}
+          </M.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
 }
