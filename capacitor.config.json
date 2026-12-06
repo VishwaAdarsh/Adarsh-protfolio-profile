@@ -1,0 +1,8 @@
+{
+  "appId": "com.adarshvishwakarma.portfolio",
+  "appName": "Adarsh Portfolio",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#070A08"
+  }
+}

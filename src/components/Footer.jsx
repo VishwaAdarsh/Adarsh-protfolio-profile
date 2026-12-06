@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, ArrowUp } from "lucide-react";
+import { Github, Linkedin, Mail, ArrowUp, Smartphone } from "lucide-react";
 import { Reveal } from "@/components/motion/MotionPrimitives";
 
 const quickLinks = [
@@ -116,6 +116,15 @@ export default function Footer() {
                     <Mail className="w-5 h-5" />
                   </a>
                 </div>
+
+                <a
+                  href={`${import.meta.env.BASE_URL}downloads/Adarsh_Portfolio.apk`}
+                  download="Adarsh_Portfolio.apk"
+                  className="btn-primary inline-flex items-center gap-2 text-xs px-4 py-2 min-h-[40px]"
+                >
+                  <Smartphone className="w-3.5 h-3.5" />
+                  Download Android App (.apk)
+                </a>
 
                 <button
                   onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}

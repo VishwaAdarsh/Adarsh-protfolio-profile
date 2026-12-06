@@ -23,3 +23,7 @@ dist-ssr
 *.sln
 *.sw?
 public/images_backup_raw
+android/.gradle
+android/build
+android/app/build
+android/local.properties
