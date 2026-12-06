@@ -38,7 +38,7 @@ export default function Footer() {
               <div className="md:col-span-5 space-y-4">
                 <div className="flex items-center gap-3">
                   <img
-                    src="./adarsh1.png"
+                    src="./favicon-adarsh.png"
                     alt="Adarsh Logo"
                     width="40"
                     height="40"

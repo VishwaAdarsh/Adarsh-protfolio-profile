@@ -61,7 +61,7 @@ export default function Navbar() {
         >
           <div className="flex items-center gap-2.5">
             <img
-              src="./adarsh1.png"
+              src="./favicon-adarsh.png"
               alt="Adarsh Logo"
               width="36"
               height="36"
