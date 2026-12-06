@@ -158,15 +158,14 @@ export default function Education() {
                       initial={false}
                       animate={
                         isActive
-                          ? { opacity: 1, x: 0, scale: 1, filter: "blur(0px)" }
+                          ? { opacity: 1, x: 0, scale: 1 }
                           : {
-                              opacity: 0.12,
-                              x: isLeft ? -24 : 24,
+                              opacity: 0.18,
+                              x: isLeft ? -18 : 18,
                               scale: 0.97,
-                              filter: "blur(6px)",
                             }
                       }
-                      transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
+                      transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
                     >
                       <div className="glass-2 p-5 sm:p-6 md:p-7 relative overflow-hidden group">
                         <div className="flex items-start gap-3 sm:gap-4 mb-4">

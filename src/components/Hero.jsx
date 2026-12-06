@@ -211,7 +211,7 @@ export default function Hero({ ready = true }) {
             height="1024"
             fetchPriority="high"
             decoding="async"
-            className="hero-photo relative h-[84svh] sm:h-[91svh] lg:h-[94svh] w-auto max-w-[96vw] object-contain object-bottom drop-shadow-[0_14px_45px_rgba(0,0,0,0.88)]"
+            className="hero-photo relative h-[84svh] sm:h-[91svh] lg:h-[94svh] w-auto max-w-[96vw] object-contain object-bottom md:drop-shadow-[0_14px_45px_rgba(0,0,0,0.88)]"
           />
         </M.div>
 
@@ -324,7 +324,7 @@ export default function Hero({ ready = true }) {
 
         {/* 6. Scroll-Revealed Glass-3 Intro Card */}
         <div className="hero-next-card z-30">
-          <div className="rounded-3xl p-6 sm:p-8 md:p-10 bg-[#111713]/85 backdrop-blur-2xl border border-[#2DEB6A]/25 shadow-[0_20px_60px_rgba(0,0,0,0.6),0_0_40px_rgba(45,235,106,0.12)] text-center space-y-6">
+          <div className="rounded-3xl p-6 sm:p-8 md:p-10 bg-[#111713]/92 md:bg-[#111713]/85 backdrop-blur-md md:backdrop-blur-2xl border border-[#2DEB6A]/25 shadow-[0_20px_60px_rgba(0,0,0,0.6),0_0_40px_rgba(45,235,106,0.12)] text-center space-y-6">
             <p className="text-base sm:text-lg md:text-xl text-[#F2F7F4] leading-relaxed max-w-2xl mx-auto">
               I craft premium, responsive web applications with a focus on user experience, data architecture, and clean code. Passionate about building intelligent solutions to solve real-world problems.
             </p>

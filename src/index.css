@@ -156,10 +156,22 @@
     --glass-shadow: 0 12px 48px rgba(0, 0, 0, 0.45), 0 0 40px rgba(45, 235, 106, 0.10);
   }
 
-  @media (max-width: 640px) {
-    .glass-1 { --glass-blur: 10px; }
-    .glass-2 { --glass-blur: 12px; }
-    .glass-3 { --glass-blur: 16px; }
+  @media (max-width: 767px) {
+    .glass-1 {
+      --glass-blur: 8px;
+    }
+    /* On mobile, avoid 30+ simultaneous backdrop-filter layers during scroll for 60fps */
+    .glass-2 {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      --glass-bg: rgba(255, 255, 255, 0.92);
+    }
+    .dark .glass-2 {
+      --glass-bg: rgba(17, 23, 19, 0.92);
+    }
+    .glass-3 {
+      --glass-blur: 10px;
+    }
   }
 
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -518,13 +530,25 @@
     will-change: transform, opacity, filter;
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 767px) {
     .hero-scroll-section {
-      height: 175vh;
+      height: 165vh;
     }
 
+    /* Pure GPU transform/opacity on mobile — no expensive filter:blur repaints on scroll */
     .hero-photo {
-      filter: blur(calc(var(--p, 0) * 10px)) brightness(calc(1 - var(--p, 0) * 0.55));
+      filter: none;
+      opacity: calc(1 - var(--p, 0) * 0.55);
+      will-change: transform, opacity;
+    }
+
+    .hero-next-card {
+      filter: none;
+      will-change: transform, opacity;
+    }
+
+    .animate-blob {
+      animation: none !important;
     }
   }
 }
