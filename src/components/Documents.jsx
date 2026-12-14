@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { FileText, Download, ShieldCheck, GraduationCap, Eye, Lock, X, EyeOff, CheckCircle2, ArrowRight } from "lucide-react";
+import { FileText, Download, ShieldCheck, GraduationCap, Eye, Lock, X, EyeOff, CheckCircle2, ArrowUpRight } from "lucide-react";
 import { m as M, AnimatePresence } from "motion/react";
 import { SectionHeader, Reveal } from "@/components/motion/MotionPrimitives";
 
@@ -11,6 +11,8 @@ const docs = [
     size: "140 KB",
     summary: "Comprehensive overview of technical skills, full-stack & AI projects, internship experience, and academic milestones.",
     icon: FileText,
+    accent: "#2DEB6A",
+    accentSoft: "rgba(45, 235, 106, 0.16)",
     file: `${import.meta.env.BASE_URL}documents/Adarsh_Resume.pdf`,
     downloadName: "Adarsh_Vishwakarma_Resume.pdf",
   },
@@ -21,6 +23,8 @@ const docs = [
     size: "344 KB",
     summary: "Higher Secondary Certificate (CD Inter College, Pratapgarh) with Science, Mathematics, and Computer Science.",
     icon: GraduationCap,
+    accent: "#C6F75A",
+    accentSoft: "rgba(198, 247, 90, 0.16)",
     file: `${import.meta.env.BASE_URL}documents/Class 12th marksheet.pdf`,
     downloadName: "Class_12th_Marksheet.pdf",
   },
@@ -31,6 +35,8 @@ const docs = [
     size: "315 KB",
     summary: "Secondary School Certificate (CD Inter College, Pratapgarh) — 91% overall academic performance.",
     icon: GraduationCap,
+    accent: "#FF8A3D",
+    accentSoft: "rgba(255, 138, 61, 0.16)",
     file: `${import.meta.env.BASE_URL}documents/Class 10th marksheet.pdf`,
     downloadName: "Class_10th_Marksheet.pdf",
   }
@@ -99,16 +105,156 @@ export default function Documents() {
     }
   };
 
-  const currentDoc = docs[activeStep];
-  const ActiveIcon = currentDoc.icon;
+  const handleKeyDown = (event, index) => {
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      event.preventDefault();
+      setActiveStep((index + 1) % docs.length);
+    }
+    if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      event.preventDefault();
+      setActiveStep((index - 1 + docs.length) % docs.length);
+    }
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      setActiveStep(index);
+    }
+  };
 
   return (
     <section id="documents" className="section section-alt relative">
+      <style>{`
+        .doc-ips-root { container-type: inline-size; width: 100%; }
+        .doc-ips-row { display: flex; align-items: stretch; gap: 14px; width: 100%; min-width: 0; }
+        .doc-ips-card {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          flex: 1 1 0;
+          min-width: 0;
+          height: 452px;
+          border-radius: 22px;
+          overflow: hidden;
+          cursor: pointer;
+          outline: none;
+          transition:
+            flex-grow 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+            border-color 0.35s ease,
+            box-shadow 0.35s ease,
+            transform 0.35s ease;
+        }
+        .doc-ips-card[data-active="true"] {
+          flex-grow: 2.4;
+        }
+        .doc-ips-photo {
+          width: 100%;
+          height: 204px;
+          min-height: 0;
+          flex-shrink: 0;
+          position: relative;
+          overflow: hidden;
+          transition: height 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .doc-ips-visual-inner {
+          width: 100%;
+          height: 100%;
+          transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .doc-ips-card[data-active="true"] .doc-ips-visual-inner {
+          transform: scale(1.045);
+        }
+        .doc-ips-corner {
+          opacity: 0;
+          transform: translateY(7px) rotate(-45deg);
+          transition: transform 0.35s ease, opacity 0.35s ease;
+        }
+        .doc-ips-card[data-active="true"] .doc-ips-corner {
+          opacity: 1;
+          transform: translateY(0) rotate(0deg);
+        }
+        .doc-ips-footer {
+          position: relative;
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          min-width: 0;
+          padding: 20px 22px 22px;
+        }
+        .doc-ips-more {
+          display: grid;
+          grid-template-rows: 0fr;
+          opacity: 0;
+          transform: translateY(6px);
+          transition:
+            grid-template-rows 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 0.62s ease,
+            transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+          min-width: 0;
+        }
+        .doc-ips-card[data-active="true"] .doc-ips-more {
+          grid-template-rows: 1fr;
+          opacity: 1;
+          transform: translateY(0);
+        }
+        .doc-ips-card[data-active="false"] .doc-ips-more {
+          pointer-events: none;
+        }
+        .doc-ips-more-inner {
+          min-height: 0;
+          overflow: hidden;
+        }
+        .doc-ips-unselected {
+          position: absolute;
+          right: 20px;
+          bottom: 18px;
+          font-size: 24px;
+          line-height: 1;
+          font-weight: 300;
+          opacity: 0.55;
+          transition: opacity 0.25s ease, transform 0.3s ease;
+        }
+        .doc-ips-card[data-active="true"] .doc-ips-unselected {
+          opacity: 0;
+          transform: rotate(45deg);
+          pointer-events: none;
+        }
+        @container (max-width: 840px) {
+          .doc-ips-row { flex-direction: column; }
+          .doc-ips-card {
+            flex: none;
+            height: 92px;
+            width: 100%;
+            transition: height 0.62s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+          }
+          .doc-ips-card[data-active="true"] {
+            height: 430px;
+          }
+          .doc-ips-card[data-active="false"] .doc-ips-photo {
+            height: 0;
+          }
+          .doc-ips-card[data-active="true"] .doc-ips-photo {
+            height: 185px;
+          }
+          .doc-ips-card[data-active="false"] .doc-ips-footer {
+            padding: 16px 20px;
+            justify-content: center;
+          }
+          .doc-ips-card[data-active="false"] .doc-ips-unselected {
+            bottom: 32px;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .doc-ips-card, .doc-ips-photo, .doc-ips-visual-inner, .doc-ips-corner, .doc-ips-more, .doc-ips-unselected {
+            transition: none !important;
+            transform: none !important;
+          }
+        }
+      `}</style>
+
       <div className="section-container relative z-10">
         <SectionHeader
           align="center"
           title="Personal Documents"
-          subtitle="Select any step to inspect, preview, or unlock protected downloads."
+          subtitle="Hover or select any of the 3 sections below to expand, preview, or unlock protected PDF downloads."
           badge={
             <div className="glass-1 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[#0E7A3A] dark:text-[#2DEB6A] text-xs font-semibold">
               <ShieldCheck size={14} /> Verified Documents
@@ -116,159 +262,176 @@ export default function Documents() {
           }
         />
 
-        {/* Interactive Process Steps Layout */}
+        {/* Framer InteractiveProcessSteps 3-Section Expanding Row */}
         <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch max-w-5xl mx-auto">
-            {/* Left 5 Cols: Interactive Step Selector */}
-            <div className="lg:col-span-5 flex flex-col justify-between gap-3">
+          <div className="doc-ips-root max-w-6xl mx-auto">
+            <div className="doc-ips-row">
               {docs.map((doc, idx) => {
                 const isActive = idx === activeStep;
-                const StepIcon = doc.icon;
+                const DocIcon = doc.icon;
 
                 return (
-                  <button
+                  <div
                     key={doc.step}
-                    type="button"
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Show document ${doc.step}: ${doc.title}`}
+                    aria-pressed={isActive}
+                    data-active={isActive ? "true" : "false"}
                     onClick={() => setActiveStep(idx)}
-                    onMouseEnter={() => setActiveStep(idx)}
-                    className={`relative text-left rounded-2xl p-4 sm:p-5 transition-colors duration-200 overflow-hidden ${
+                    onPointerEnter={(e) => {
+                      if (e.pointerType === "mouse") setActiveStep(idx);
+                    }}
+                    onFocus={() => setActiveStep(idx)}
+                    onKeyDown={(e) => handleKeyDown(e, idx)}
+                    className={`doc-ips-card ${
                       isActive
-                        ? "glass-3 border-[#0E7A3A]/50 dark:border-[#2DEB6A]/50"
-                        : "glass-1 hover:border-[#0E7A3A]/30 dark:hover:border-[#2DEB6A]/30 opacity-80 hover:opacity-100"
+                        ? "glass-3 border-[#0E7A3A]/55 dark:border-[#2DEB6A]/55 shadow-[0_18px_42px_rgba(0,0,0,0.16)] dark:shadow-[0_20px_48px_rgba(45,235,106,0.12)]"
+                        : "glass-1 hover:border-[#0E7A3A]/35 dark:hover:border-[#2DEB6A]/35"
                     }`}
                   >
-                    {/* Animated Left Active Indicator */}
-                    {isActive && (
-                      <M.div
-                        layoutId="active-doc-indicator"
-                        transition={{ type: "spring", stiffness: 280, damping: 26 }}
-                        className="absolute left-0 top-3 bottom-3 w-1 rounded-r-full bg-gradient-to-b from-[#0E7A3A] to-[#4D7C0F] dark:from-[#2DEB6A] dark:to-[#C6F75A]"
-                      />
-                    )}
+                    {/* Top Visual Stage (ips-photo) */}
+                    <div
+                      className="doc-ips-photo border-b border-[#D6E6DB]/70 dark:border-[#1C261F]/80"
+                      style={{
+                        background: `radial-gradient(circle at 75% 25%, ${doc.accentSoft}, transparent 65%), linear-gradient(135deg, rgba(14,122,58,0.08), rgba(10,16,12,0.04))`,
+                      }}
+                    >
+                      <div className="doc-ips-visual-inner relative flex items-center justify-center p-6">
+                        {/* Subtle Technical Grid */}
+                        <div
+                          className="absolute inset-0 opacity-20 dark:opacity-25 pointer-events-none"
+                          style={{
+                            backgroundImage:
+                              "radial-gradient(circle, currentColor 1px, transparent 1px)",
+                            backgroundSize: "18px 18px",
+                            color: doc.accent,
+                          }}
+                        />
 
-                    <div className="flex items-center justify-between gap-3 pl-2">
-                      <div className="flex items-center gap-3.5 min-w-0">
-                        <span
-                          className={`text-xs font-mono font-bold px-2.5 py-1 rounded-lg border ${
-                            isActive
-                              ? "bg-[#0E7A3A] text-white border-[#0E7A3A] dark:bg-[#2DEB6A] dark:text-[#04120A] dark:border-[#2DEB6A]"
-                              : "bg-white/60 dark:bg-white/5 text-[#4A5D52] dark:text-[#9AABA1] border-[#D6E6DB] dark:border-[#1C261F]"
-                          }`}
-                        >
-                          {doc.step}
-                        </span>
-                        <div className="min-w-0">
-                          <h3
-                            className={`text-sm sm:text-base font-bold truncate ${
-                              isActive
-                                ? "text-[#0E7A3A] dark:text-[#2DEB6A]"
-                                : "text-[#08140C] dark:text-[#F2F7F4]"
-                            }`}
+                        {/* Stylized Document Card Wireframe Visual */}
+                        <div className="relative z-10 flex items-center gap-4 px-5 py-4 rounded-2xl glass-2 border border-white/25 dark:border-white/10 shadow-lg max-w-[260px] w-full">
+                          <div
+                            className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 border"
+                            style={{
+                              backgroundColor: doc.accentSoft,
+                              borderColor: `${doc.accent}55`,
+                              color: doc.accent,
+                            }}
                           >
-                            {doc.title}
-                          </h3>
-                          <p className="text-xs text-[#4A5D52] dark:text-[#9AABA1]">
-                            {doc.type} • {doc.size}
-                          </p>
+                            <DocIcon className="w-6 h-6" />
+                          </div>
+                          <div className="min-w-0 flex-1 space-y-1.5">
+                            <div className="flex items-center gap-1.5">
+                              <span
+                                className="w-2 h-2 rounded-full"
+                                style={{ backgroundColor: doc.accent }}
+                              />
+                              <span className="text-[10px] font-mono uppercase tracking-wider text-[#4A5D52] dark:text-[#9AABA1] truncate">
+                                {doc.type}
+                              </span>
+                            </div>
+                            <div className="h-2 w-4/5 rounded-full bg-[#08140C]/15 dark:bg-white/15" />
+                            <div className="h-2 w-3/5 rounded-full bg-[#08140C]/10 dark:bg-white/10" />
+                          </div>
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2 flex-shrink-0">
-                        <StepIcon
-                          size={16}
-                          className={
-                            isActive
-                              ? "text-[#0E7A3A] dark:text-[#2DEB6A]"
-                              : "text-[#4A5D52] dark:text-[#9AABA1]"
-                          }
-                        />
-                        <ArrowRight
-                          size={14}
-                          className={`transition-transform duration-200 ${
-                            isActive
-                              ? "translate-x-0.5 text-[#0E7A3A] dark:text-[#2DEB6A]"
-                              : "opacity-40"
-                          }`}
+                      {/* Top-Left Step Number Pill (ips-number) */}
+                      <span
+                        className="absolute left-4 top-4 z-10 inline-flex items-center justify-center px-3 py-1.5 rounded-lg text-xs font-mono font-bold tabular-nums shadow-sm border"
+                        style={{
+                          backgroundColor: isActive ? doc.accent : "rgba(11, 16, 13, 0.85)",
+                          color: isActive ? "#04120A" : "#F2F7F4",
+                          borderColor: isActive ? doc.accent : "rgba(255,255,255,0.14)",
+                        }}
+                      >
+                        {doc.step}
+                      </span>
+
+                      {/* Top-Right Rotating Corner Badge (ips-media-corner) */}
+                      <span
+                        className="doc-ips-corner absolute right-4 top-4 z-10 flex items-center justify-center w-9 h-9 rounded-full shadow-md border border-white/20"
+                        style={{
+                          backgroundColor: doc.accent,
+                          color: "#04120A",
+                        }}
+                      >
+                        <ArrowUpRight size={17} />
+                      </span>
+                    </div>
+
+                    {/* Bottom Footer (ips-footer) */}
+                    <div className="doc-ips-footer">
+                      <div className="flex items-center justify-between gap-3 mb-2.5">
+                        <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-[#4A5D52] dark:text-[#9AABA1] whitespace-nowrap">
+                          {doc.step} / 03 &bull; {doc.size}
+                        </span>
+                        <span
+                          className="w-2 h-2 rounded-full flex-shrink-0"
+                          style={{
+                            backgroundColor: doc.accent,
+                            boxShadow: isActive ? `0 0 10px ${doc.accent}` : "none",
+                          }}
                         />
                       </div>
+
+                      <h3
+                        className={`text-xl sm:text-2xl font-bold tracking-tight leading-tight transition-colors duration-300 pr-6 ${
+                          isActive
+                            ? "text-[#0E7A3A] dark:text-[#2DEB6A]"
+                            : "text-[#08140C] dark:text-[#F2F7F4]"
+                        }`}
+                      >
+                        {doc.title}
+                      </h3>
+
+                      {/* Expandable Description & Actions (ips-more) */}
+                      <div className="doc-ips-more" aria-hidden={!isActive}>
+                        <div className="doc-ips-more-inner">
+                          <p className="text-xs sm:text-sm text-[#4A5D52] dark:text-[#9AABA1] leading-relaxed mt-3 max-w-md">
+                            {doc.summary}
+                          </p>
+
+                          <div className="flex flex-wrap items-center gap-2.5 mt-4 pt-3 border-t border-[#D6E6DB]/70 dark:border-[#1C261F]/80">
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setPreviewDoc(doc);
+                              }}
+                              className="btn-secondary inline-flex items-center justify-center gap-2 text-xs sm:text-sm px-4 py-2 min-h-[40px]"
+                            >
+                              <Eye size={15} />
+                              Preview
+                            </button>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                openDownloadModal(doc);
+                              }}
+                              className="btn-primary inline-flex items-center justify-center gap-2 text-xs sm:text-sm px-4 py-2 min-h-[40px]"
+                            >
+                              <Download size={15} />
+                              Download PDF
+                            </button>
+                            <span className="ml-auto hidden sm:inline-flex items-center gap-1 text-[11px] font-mono text-[#4A5D52] dark:text-[#9AABA1]">
+                              <Lock size={11} className="text-[#0E7A3A] dark:text-[#2DEB6A]" />
+                              Protected
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Unselected '+' indicator */}
+                      <span className="doc-ips-unselected text-[#08140C] dark:text-[#F2F7F4]" aria-hidden="true">
+                        +
+                      </span>
                     </div>
-                  </button>
+                  </div>
                 );
               })}
-            </div>
-
-            {/* Right 7 Cols: Animated Active Document Stage */}
-            <div className="lg:col-span-7">
-              <div className="glass-3 p-6 sm:p-8 h-full flex flex-col justify-between relative overflow-hidden">
-                <AnimatePresence mode="wait">
-                  <M.div
-                    key={currentDoc.step}
-                    initial={{ opacity: 0, y: 14, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -10, scale: 0.98 }}
-                    transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
-                    className="space-y-6 flex-1 flex flex-col justify-between"
-                  >
-                    <div className="space-y-5">
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="glass-1 inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono font-semibold text-[#0E7A3A] dark:text-[#6CF59A]">
-                          STEP {currentDoc.step} / 03
-                        </span>
-                        <span className="text-xs font-mono font-semibold px-3 py-1 rounded-full bg-orange-100 text-orange-800 border border-orange-200 dark:bg-[#FF8A3D]/15 dark:text-[#FFA05C] dark:border-[#FF8A3D]/35">
-                          {currentDoc.size} • PDF
-                        </span>
-                      </div>
-
-                      <div className="flex items-start gap-4">
-                        <div className="p-3.5 rounded-2xl bg-purple-100 dark:bg-[#2DEB6A]/10 border border-purple-200 dark:border-[#2DEB6A]/30 text-[#0E7A3A] dark:text-[#2DEB6A] flex-shrink-0">
-                          <ActiveIcon className="w-7 h-7" />
-                        </div>
-                        <div>
-                          <span className="text-xs font-mono uppercase tracking-widest text-[#4A5D52] dark:text-[#9AABA1] block mb-1">
-                            {currentDoc.type}
-                          </span>
-                          <h3 className="text-2xl sm:text-3xl font-bold text-[#08140C] dark:text-[#F2F7F4]">
-                            {currentDoc.title}
-                          </h3>
-                        </div>
-                      </div>
-
-                      <p className="text-sm sm:text-base text-[#4A5D52] dark:text-[#9AABA1] leading-relaxed">
-                        {currentDoc.summary}
-                      </p>
-                    </div>
-
-                    <div className="space-y-4 pt-4 border-t border-[#D6E6DB] dark:border-[#1C261F]">
-                      <div className="flex items-center justify-between text-xs text-[#4A5D52] dark:text-[#9AABA1]">
-                        <span className="inline-flex items-center gap-1.5">
-                          <Lock size={13} className="text-[#0E7A3A] dark:text-[#2DEB6A]" />
-                          Password-Protected Download
-                        </span>
-                        <span className="font-mono">Verified Record</span>
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <button
-                          type="button"
-                          onClick={() => setPreviewDoc(currentDoc)}
-                          className="btn-secondary flex items-center justify-center gap-2 text-sm min-h-[46px]"
-                        >
-                          <Eye size={16} />
-                          Preview Document
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => openDownloadModal(currentDoc)}
-                          className="btn-primary flex items-center justify-center gap-2 text-sm min-h-[46px]"
-                        >
-                          <Download size={16} />
-                          Download PDF
-                        </button>
-                      </div>
-                    </div>
-                  </M.div>
-                </AnimatePresence>
-              </div>
             </div>
           </div>
         </Reveal>
