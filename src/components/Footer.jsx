@@ -1,5 +1,6 @@
 import { Github, Linkedin, Mail, ArrowUp, Smartphone } from "lucide-react";
 import { Reveal } from "@/components/motion/MotionPrimitives";
+import DotmarkWordmark from "@/components/ui/DotmarkWordmark";
 
 const navLinks = [
   { name: "About", href: "#about" },
@@ -136,14 +137,9 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Oversized Edge-to-Edge Wordmark */}
-      <div className="w-full overflow-hidden pt-2 pb-3 sm:pb-4 px-2 sm:px-6 select-none">
-        <p
-          aria-hidden="true"
-          className="text-center font-black uppercase tracking-[-0.04em] leading-[0.85] text-[clamp(3.6rem,18vw,14.5rem)] bg-gradient-to-r from-[#0E7A3A] via-[#16A34A] to-[#4D7C0F] dark:from-[#2DEB6A] dark:via-[#6CF59A] dark:to-[#C6F75A] bg-clip-text text-transparent opacity-90"
-        >
-          ADARSH.
-        </p>
+      {/* Interactive Dotmark Halftone Wordmark */}
+      <div className="w-full overflow-hidden pt-2 pb-3 sm:pb-5 px-2 sm:px-6">
+        <DotmarkWordmark word="ADARSH." />
       </div>
     </footer>
   );
