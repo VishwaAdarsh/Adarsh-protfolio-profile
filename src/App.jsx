@@ -15,7 +15,7 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import CursorGlow from "@/components/CursorGlow";
 import DevPreloader from "@/components/DevPreloader";
-import { ScrollProgressBar } from "@/components/motion/MotionPrimitives";
+import { ScrollProgressBar, ScrollToTopButton } from "@/components/motion/MotionPrimitives";
 
 function App() {
   const [heroReady, setHeroReady] = useState(false);
@@ -52,6 +52,7 @@ function App() {
           </main>
 
           <Footer />
+          <ScrollToTopButton />
         </div>
       </LazyMotion>
     </MotionConfig>

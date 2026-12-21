@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { m as M, useInView, useScroll, useSpring } from "motion/react";
+import {
+  m as M,
+  AnimatePresence,
+  useInView,
+  useMotionValueEvent,
+  useScroll,
+  useSpring,
+} from "motion/react";
+import { ArrowUp } from "lucide-react";
 
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
 
@@ -114,7 +122,18 @@ export function SectionHeader({ title, subtitle, badge, align = "left" }) {
 
   return (
     <div className={`mb-10 sm:mb-14 ${isCentered ? "text-center flex flex-col items-center" : ""}`}>
-      {badge && <div className="mb-3">{badge}</div>}
+      {badge && (
+        <M.div
+          initial={isMobile ? { opacity: 0, y: 10 } : { opacity: 0, y: 12, scale: 0.94 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          whileHover={{ scale: 1.04 }}
+          viewport={{ once: isMobile, amount: 0.15 }}
+          transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
+          className="mb-3 inline-block"
+        >
+          {badge}
+        </M.div>
+      )}
       <M.h2
         initial={isMobile ? { opacity: 0, y: 14 } : { opacity: 0, y: 20, filter: "blur(5px)" }}
         whileInView={isMobile ? { opacity: 1, y: 0 } : { opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -185,5 +204,68 @@ export function CountUp({ target, suffix = "", duration = 1200 }) {
       {displayValue}
       {suffix}
     </span>
+  );
+}
+
+/**
+ * Floating scroll-progress back-to-top button powered by Framer Motion useScroll + AnimatePresence.
+ */
+export function ScrollToTopButton() {
+  const { scrollY, scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 30,
+    restDelta: 0.001,
+  });
+  const [visible, setVisible] = useState(false);
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setVisible(latest > 450);
+  });
+
+  return (
+    <AnimatePresence>
+      {visible && (
+        <M.button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          initial={{ opacity: 0, scale: 0.75, y: 16 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.75, y: 16 }}
+          whileHover={{ scale: 1.08, y: -2 }}
+          whileTap={{ scale: 0.94 }}
+          transition={{ type: "spring", stiffness: 360, damping: 24 }}
+          aria-label="Scroll back to top"
+          className="fixed bottom-5 right-5 z-50 w-12 h-12 rounded-full glass-2 flex items-center justify-center text-[#0E7A3A] dark:text-[#2DEB6A] shadow-lg cursor-pointer"
+        >
+          <svg
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none"
+            viewBox="0 0 48 48"
+          >
+            <circle
+              cx="24"
+              cy="24"
+              r="20"
+              fill="none"
+              stroke="currentColor"
+              strokeOpacity="0.16"
+              strokeWidth="2"
+            />
+            <M.circle
+              cx="24"
+              cy="24"
+              r="20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              style={{ pathLength: smoothProgress }}
+            />
+          </svg>
+          <ArrowUp className="w-4 h-4 relative z-10" />
+        </M.button>
+      )}
+    </AnimatePresence>
   );
 }
