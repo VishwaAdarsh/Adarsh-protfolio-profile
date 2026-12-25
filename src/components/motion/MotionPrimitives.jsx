@@ -236,7 +236,7 @@ export function ScrollToTopButton() {
           whileTap={{ scale: 0.94 }}
           transition={{ type: "spring", stiffness: 360, damping: 24 }}
           aria-label="Scroll back to top"
-          className="fixed bottom-5 right-5 z-50 w-12 h-12 rounded-full glass-2 flex items-center justify-center text-[#0E7A3A] dark:text-[#2DEB6A] shadow-lg cursor-pointer"
+          className="fixed bottom-20 sm:bottom-24 right-4 sm:right-5 z-40 w-11 h-11 rounded-full glass-2 flex items-center justify-center text-[#0E7A3A] dark:text-[#2DEB6A] shadow-lg cursor-pointer"
         >
           <svg
             aria-hidden="true"

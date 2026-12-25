@@ -15,6 +15,7 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import CursorGlow from "@/components/CursorGlow";
 import DevPreloader from "@/components/DevPreloader";
+import AdarshAIGuide from "@/components/AdarshAIGuide";
 import { ScrollProgressBar, ScrollToTopButton } from "@/components/motion/MotionPrimitives";
 
 function App() {
@@ -53,6 +54,7 @@ function App() {
 
           <Footer />
           <ScrollToTopButton />
+          <AdarshAIGuide />
         </div>
       </LazyMotion>
     </MotionConfig>
